@@ -284,3 +284,6 @@ Do **not** put photos in D1 (≈1 MB statement limit). Do **not** use Zoho Mail 
 | 2026-11-18 | v1.2.4: fixed data loss when saving during an in-flight sync (stale snapshot written back, dirty flag cleared); queued rerun; pull skipped if dirty |
 | 2026-11-18 | v1.2.4: Account → Log out wipes all local data (`resetDevice('logout')`) after a confirm that states the deletion; verified accounts sync first and the confirm says whether the cloud copy is current, unsynced changes will be lost, or (unverified) nothing is in the cloud |
 | 2026-11-18 | v1.2.5: verification email reformatted for Gmail code detection (subject `Your verification code is 123456`, code on first body line and alone on its own line, plain continuous digits, copy/paste fallback line); no API contract change |
+| 2026-11-18 | v1.2.6: code shown once in the email body; six-box code entry; page background covers the Android bottom strip; PIN title shown once |
+| 2026-12-14 | v1.2.7: web app is installable (manifest, service worker, home-screen icons, install prompt). The worker caches the app shell and leaves the API on the network. No API contract change |
+| 2026-12-14 | v1.2.8: guides match that installable app (Cloudflare build runs `npm run export:web` so the manifest link is in the HTML) |

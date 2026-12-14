@@ -13,6 +13,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.2.8',
+    date: '2026-12-14',
+    en: [
+      'The guides now match the installable app, including the Android install dialog and the iPhone and iPad steps.',
+    ],
+    id: [
+      'Panduan kini sesuai dengan aplikasi yang bisa dipasang, termasuk dialog pasang di Android dan langkah di iPhone serta iPad.',
+    ],
+  },
+  {
     version: '1.2.7',
     date: '2026-12-14',
     en: [

@@ -5,10 +5,12 @@ Static SPA. No server.
 ## Build
 
 ```bash
-npx expo export --platform web
+npm run export:web
 ```
 
-Output: `dist/` (`index.html`, `_expo/static`, assets).
+`export:web` runs `expo export` and then `scripts/inject-pwa-html.js`, which adds the web manifest link, the Apple home-screen tags, and `viewport-fit=cover`. A bare `expo export` leaves those out of the first HTML response.
+
+Output: `dist/` (`index.html`, `_expo/static`, `sw.js`, `manifest.webmanifest`, `icons/`, assets).
 
 `app.json` must keep:
 
@@ -24,7 +26,7 @@ This is **two fields**, not one command. Project name must stay `servizio` (matc
 |---|---|
 | Project name | `servizio` |
 | Root directory | `/` |
-| Build command | `npx expo export --platform web` |
+| Build command | `npm run export:web` |
 | Deploy command (production) | `npx wrangler deploy` |
 | Non-production builds | `npx wrangler versions upload` (leave default) |
 | API token | leave **Create new token** |
@@ -60,11 +62,11 @@ cd api && npm run deploy
 ## Local production preview
 
 ```bash
-npx expo export --platform web
+npm run export:web
 npx expo serve
 ```
 
-OS notifications are native-only. Persistence is localStorage on web.
+OS notifications are native-only. Persistence is localStorage on web. The service worker (`public/sw.js`) caches the app shell so an installed copy still opens offline; it does not cache the API. Do not register that worker against the Expo dev server (ports 8081–8083) or it will pin a stale bundle.
 
 ## Production domains
 

@@ -43,6 +43,7 @@ Its purpose is to capture the reasoning behind each decision so future discussio
 | **Receipt + service-tag both on R2** (`PUT/GET /media`) | Both log photos must follow the device after sync | Auth + size limits; no public URLs | Approved (2026-08-20) |
 | **History sheet can attach/change/remove photos** | Test R2 without new logs; fix forgotten/blurry attaches | No full edit of other log fields | Approved (2026-08-20) |
 | Rejected Next.js PWA rewrite for MVP | Web felt “easier” but rebuild cost is high vs extending Expo | Share-a-link is still possible via Expo web on Pages | Rejected |
+| **Expo web is an installable PWA** (v1.2.7, 2026-12-14) | Same Expo app: manifest, service worker, icons, Chrome install prompt, Safari steps for iPhone and iPad | Offline covers the app shell only; data was already on the device. Next.js rewrite stays rejected. Host is the `servizio` Worker, not Pages | Approved |
 | **Log service = manual form** (receipt + optional service-tag photo; no OCR) | Tag photo is evidence users already take; OCR deferred | User still types dates | Superseded (2026-08-20): tag attach restored with R2 |
 | **Routine vs one-off** service logs | Routine updates schedule; one-off is repair/check without changing next due | Extra choice on log form | Approved (2026-08-20) |
 | **Log km** separate from log service | Odometer updates without a full service record; keeps home dashboard accurate | Two actions on asset detail | Approved (2026-08-20) |

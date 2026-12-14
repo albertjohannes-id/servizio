@@ -17,4 +17,4 @@ See **[phase-1.1-cloud-sync.md](./phase-1.1-cloud-sync.md)** and **[phase-1.2-ph
 
 JSON export/import keeps URI strings only (no binary). Unverified or offline use stays local until the next successful sync.
 
-Clearing browser / uninstall **wipes this device**; a verified email can restore the cloud blob on a new device after OTP + new PIN.
+Clearing browser data or removing the home-screen app **wipes this device**; a verified email can restore the cloud blob on a new device after OTP + new PIN. The service worker caches the app shell only, so an installed copy can open offline, but it does not keep a second copy of your records.

@@ -39,7 +39,7 @@ Servizio is a **personal Asset Command Center** (not a shop marketplace, not a s
 
 - One Expo SDK 57 TypeScript app: iOS, Android, **web**.
 - React Navigation native-stack (not Expo Router).
-- `app.json` → `web.output: "single"` for Cloudflare. Not Next.js, not a PWA rewrite.
+- `app.json` → `web.output: "single"` for Cloudflare Workers. Not a Next.js rewrite. The web build is an installable PWA: `public/manifest.webmanifest`, `public/sw.js`, icons in `public/icons/`, and `scripts/inject-pwa-html.js` (run by `npm run export:web`). See the Install note under UI.
 - **Local working copy:** `src/data/repository.ts` → AsyncStorage / localStorage, key `servizio_v1_state`. One JSON object (`assets`, `vendors`, `logs`, `changes`, `events`, `language`, `homeColumns`). Fresh setup offers empty start or sample data.
 - **PIN is local forever.** Never send PIN or PIN hash to the Worker.
 - **Phase 1.1 cloud:** Cloudflare Worker + D1 (`prototype/api`). Email-first setup; existing emails always OTP (Resend). After verify, D1 blob is source of truth; local is offline cache. Full-blob sync with integer `revision`; 409 → user picks Use cloud / Keep mine.
@@ -117,7 +117,7 @@ npm run web
 npx tsc --noEmit
 npm run release:check
 # Public web (bake API URL into the bundle)
-EXPO_PUBLIC_API_URL=https://api.servizio.ai.id npm run export:web
+EXPO_PUBLIC_API_URL=https://api.servizio.ai.id npm run export:web   # also injects the PWA manifest link and Apple tags
 npx wrangler deploy
 # API
 cd api && npm install && npm run db:local && npm run dev
@@ -126,4 +126,4 @@ cd api && npm run deploy
 ```
 
 - Home: four schedule legend filters stay in one row; profile shows email verification status and links to Account for verification. Condition dropdown uses the same green/amber/red dots as tiles.
-- Hashed web assets use immutable caching via `public/_headers`; keep HTML revalidated so deployments load the latest bundle.
+- Hashed web assets use immutable caching via `public/_headers`. `sw.js` and `manifest.webmanifest` are `no-cache` so an update is picked up. Keep HTML revalidated so deployments load the latest bundle.

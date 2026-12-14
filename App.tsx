@@ -7,6 +7,7 @@ import { ActivityTracker } from './src/components/ActivityTracker';
 import { AssetProvider } from './src/data/AssetContext';
 import { AuthProvider } from './src/data/AuthContext';
 import { RootNavigator } from './src/navigation/RootNavigator';
+import { installPwaDocument, listenForInstallPrompt, registerServiceWorker } from './src/pwa/register';
 
 function useWebFieldInset() {
   useEffect(() => {
@@ -27,8 +28,17 @@ function useWebFieldInset() {
   }, []);
 }
 
+function usePwa() {
+  useEffect(() => {
+    installPwaDocument();
+    listenForInstallPrompt();
+    registerServiceWorker();
+  }, []);
+}
+
 export default function App() {
   useWebFieldInset();
+  usePwa();
   return (
     <SafeAreaProvider>
       <AuthProvider>

@@ -1,6 +1,6 @@
 {
   "name": "servizio",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "main": "index.ts",
   "dependencies": {
     "@expo/metro-runtime": "~57.0.11",
@@ -31,8 +31,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "export:web": "expo export --platform web",
-    "deploy:web": "EXPO_PUBLIC_API_URL=https://api.servizio.ai.id expo export --platform web && npx wrangler deploy",
+    "export:web": "expo export --platform web && node scripts/inject-pwa-html.js",
+    "deploy:web": "EXPO_PUBLIC_API_URL=https://api.servizio.ai.id expo export --platform web && node scripts/inject-pwa-html.js && npx wrangler deploy",
     "api:dev": "npm --prefix api run dev",
     "api:db:local": "npm --prefix api run db:local",
     "release:check": "node scripts/release-check.js",

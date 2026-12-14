@@ -21,7 +21,9 @@ import { TextField } from '../components/TextField';
 import { FieldLabel } from '../components/FieldLabel';
 import { OtpInput } from '../components/OtpInput';
 import { VerifiedBadge } from '../components/VerifiedBadge';
+import { InstallSheet } from '../components/InstallPrompt';
 import { WhatsNewModal } from '../components/WhatsNewModal';
+import { installKind, subscribeInstall } from '../pwa/register';
 import { RootStackParamList } from '../navigation/types';
 import { APP_VERSION } from '../version';
 import { colors, spacing } from '../theme';
@@ -84,6 +86,10 @@ export function AccountScreen({ navigation }: Props) {
   const [message, setMessage] = useState<string | null>(null);
   const [devTaps, setDevTaps] = useState(0);
   const [whatsNewOpen, setWhatsNewOpen] = useState(false);
+  const [installOpen, setInstallOpen] = useState(false);
+  const [, setInstallTick] = useState(0);
+  useEffect(() => subscribeInstall(() => setInstallTick((n) => n + 1)), []);
+  const showInstall = Platform.OS === 'web' && installKind() !== 'installed';
   const [verifyStep, setVerifyStep] = useState(false);
   const [otp, setOtp] = useState('');
   const [devOtp, setDevOtp] = useState<string | undefined>();
@@ -445,6 +451,16 @@ export function AccountScreen({ navigation }: Props) {
         <MenuRow title={t.lockApp} subtitle={t.lockAppHint} onPress={() => void lock()} danger />
       </View>
 
+      {showInstall ? (
+        <View style={[styles.group, styles.aboutGroup]}>
+          <MenuRow
+            title={t.installAccount}
+            subtitle={t.installAccountHint}
+            onPress={() => setInstallOpen(true)}
+          />
+        </View>
+      ) : null}
+
       <View style={[styles.group, styles.aboutGroup]}>
         <MenuRow
           title={t.whatsNew}
@@ -484,6 +500,11 @@ export function AccountScreen({ navigation }: Props) {
         visible={whatsNewOpen}
         onClose={() => setWhatsNewOpen(false)}
         language={state.language}
+      />
+      <InstallSheet
+        language={state.language}
+        visible={installOpen}
+        onClose={() => setInstallOpen(false)}
       />
     </ScrollView>
   );

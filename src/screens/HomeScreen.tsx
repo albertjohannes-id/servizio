@@ -20,6 +20,7 @@ import { PrimaryButton } from '../components/PrimaryButton';
 import { RootStackParamList } from '../navigation/types';
 import { Copyright } from '../components/Copyright';
 import { VerifiedBadge } from '../components/VerifiedBadge';
+import { InstallHomeCard } from '../components/InstallPrompt';
 import { WhatsNewModal } from '../components/WhatsNewModal';
 import { markWhatsNewSeen, shouldShowWhatsNew } from '../data/changelogStorage';
 import { colors, spacing } from '../theme';
@@ -139,6 +140,7 @@ export function HomeScreen({ navigation }: Props) {
           contentContainerStyle={{ paddingBottom: 16 }}
           style={styles.scroll}
         >
+          <InstallHomeCard language={state.language} />
           {assets.length ? (
             <>
               <View style={styles.legend}>

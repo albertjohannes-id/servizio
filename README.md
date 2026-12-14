@@ -38,6 +38,7 @@ Without Resend, local OTP is returned as `devOtp` in the JSON (`ALLOW_OTP_IN_RES
 - **Dual schedule** for vehicles: track by **date**, by **km**, or **both** — or **Not yet** (register first, add reminders later via Edit or from the first routine service; default for new assets).
 - Home dashboard: status-colored tiles with plain-language maintenance lines, e.g. `Service in 45 days` and `Service in 500 km`. Compact 3-column grid merges both into one line (`In 45 days · 500 km`).
 - Account → Appearance chooses **2 or 3** tiles per row (bigger pictures in the 3-column layout).
+- **Installable on the web** (https://servizio.ai.id): home-screen icon, offline app shell, and an install prompt. Chrome and Android get the browser install dialog. iPhone and iPad get step-by-step Safari instructions (Share, then Add to Home Screen). Account also has Install app.
 - The four status labels above the tiles (Overdue, Due soon, On track, No schedule) are **filters**: all on by default, tap one to show only that group, tap more to add, "Show all" to reset.
 - **Log service** — single manual form: service date, **routine vs one-off** (one-off does not change schedule), next due date with **+1m…+6m** shortcuts from service date (one row, even on small phones), optional next km, notes, cost, receipt + service-tag photos (tap to view full size), vendor.
 - **Log km** — separate odometer update for car / motorcycle / bike (works even before km reminders are enabled).

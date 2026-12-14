@@ -13,6 +13,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.2.7',
+    date: '2026-12-14',
+    en: [
+      'Servizio can now be installed on your phone from the browser, and it opens like an app.',
+      'On iPhone and iPad, Install shows the exact taps: Share, then Add to Home Screen.',
+      'Once installed, the app shell still opens when you are offline. Your records were already stored on the device.',
+    ],
+    id: [
+      'Servizio kini bisa dipasang di ponsel dari browser, dan terbuka seperti aplikasi.',
+      'Di iPhone dan iPad, Pasang menampilkan langkahnya: Bagikan, lalu Tambahkan ke Layar Utama.',
+      'Setelah dipasang, aplikasi tetap bisa dibuka saat offline. Catatanmu memang sudah tersimpan di perangkat.',
+    ],
+  },
+  {
     version: '1.2.6',
     date: '2026-11-18',
     en: [

@@ -287,3 +287,4 @@ Do **not** put photos in D1 (≈1 MB statement limit). Do **not** use Zoho Mail 
 | 2026-11-18 | v1.2.6: code shown once in the email body; six-box code entry; page background covers the Android bottom strip; PIN title shown once |
 | 2026-12-14 | v1.2.7: web app is installable (manifest, service worker, home-screen icons, install prompt). The worker caches the app shell and leaves the API on the network. No API contract change |
 | 2026-12-14 | v1.2.8: guides match that installable app (Cloudflare build runs `npm run export:web` so the manifest link is in the HTML) |
+| 2026-12-14 | v1.2.9: Home and Account use a top bar and a floating Home / Add / Account bar. Language is one EN/ID badge. Tapping the version opens the changelog. No API change |

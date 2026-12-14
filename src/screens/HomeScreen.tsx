@@ -15,11 +15,10 @@ import { useAssets } from '../data/AssetContext';
 import { syncAssetReminders } from '../data/notifications';
 import { HOME_BUCKETS, HomeBucket, homeBucket, sortAssetsForHome } from '../domain/status';
 import { dictionaries } from '../i18n/strings';
+import { AppTabBar, tabBarClearance } from '../components/AppTabBar';
+import { AppTopBar } from '../components/AppTopBar';
 import { AssetTile } from '../components/AssetTile';
-import { PrimaryButton } from '../components/PrimaryButton';
 import { RootStackParamList } from '../navigation/types';
-import { Copyright } from '../components/Copyright';
-import { VerifiedBadge } from '../components/VerifiedBadge';
 import { InstallHomeCard } from '../components/InstallPrompt';
 import { WhatsNewModal } from '../components/WhatsNewModal';
 import { markWhatsNewSeen, shouldShowWhatsNew } from '../data/changelogStorage';
@@ -30,7 +29,7 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 const GRID_GAP = 12;
 
 export function HomeScreen({ navigation }: Props) {
-  const { email, cloudLinked, emailVerified } = useAuth();
+  const { cloudLinked } = useAuth();
   const { ready, state, setLanguage, syncStatus, syncMeta } = useAssets();
   const t = dictionaries[state.language];
   const insets = useSafeAreaInsets();
@@ -101,18 +100,11 @@ export function HomeScreen({ navigation }: Props) {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.column}>
-        <View style={styles.header}>
-          <Text style={styles.mark}>{t.appName}</Text>
-          <View style={styles.langRow}>
-            {(['en', 'id'] as const).map((lang) => (
-              <Pressable key={lang} onPress={() => setLanguage(lang)} hitSlop={8}>
-                <Text style={[styles.lang, state.language === lang && styles.langOn]}>
-                  {lang.toUpperCase()}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-        </View>
+        <AppTopBar
+          language={state.language}
+          onLanguage={setLanguage}
+          onWhatsNew={() => setWhatsNewOpen(true)}
+        />
 
         {showSyncBanner ? (
           <Pressable
@@ -137,7 +129,11 @@ export function HomeScreen({ navigation }: Props) {
         ) : null}
 
         <ScrollView
-          contentContainerStyle={{ paddingBottom: 16 }}
+          contentContainerStyle={{
+            paddingHorizontal: spacing.lg,
+            paddingTop: spacing.md,
+            paddingBottom: tabBarClearance(insets.bottom),
+          }}
           style={styles.scroll}
         >
           <InstallHomeCard language={state.language} />
@@ -202,35 +198,14 @@ export function HomeScreen({ navigation }: Props) {
           )}
         </ScrollView>
 
-        <View style={[styles.footer, { paddingBottom: 12 + insets.bottom }]}>
-          <PrimaryButton label={t.addAsset} onPress={() => navigation.navigate('AddEditAsset')} />
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t.account}
-            onPress={() => navigation.navigate('Account')}
-            style={({ pressed }) => [styles.profileRow, pressed && styles.profilePressed]}
-          >
-            <View style={styles.avatar}>
-              <Text style={styles.avatarLetter}>{(email?.[0] ?? 'S').toUpperCase()}</Text>
-            </View>
-            <View style={styles.profileText}>
-              {emailVerified ? (
-                <View style={styles.verifiedRow}>
-                  <VerifiedBadge size={14} />
-                  <Text style={styles.profileLabel}>{t.emailVerified}</Text>
-                </View>
-              ) : (
-                <Text style={styles.profileLabel}>{t.emailUnverified}</Text>
-              )}
-              <Text style={styles.profileEmail} numberOfLines={1}>
-                {email}
-              </Text>
-              {!emailVerified && <Text style={styles.verificationHint}>{t.verifyForSync}</Text>}
-            </View>
-            <Text style={styles.chevron}>›</Text>
-          </Pressable>
-          <Copyright />
-        </View>
+        <AppTabBar
+          language={state.language}
+          active="home"
+          onPress={(tab) => {
+            if (tab === 'add') navigation.navigate('AddEditAsset');
+            if (tab === 'account') navigation.navigate('Account');
+          }}
+        />
       </View>
       <WhatsNewModal visible={whatsNewOpen} onClose={closeWhatsNew} language={state.language} />
     </SafeAreaView>
@@ -285,21 +260,11 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 720,
     alignSelf: 'center',
-    paddingHorizontal: spacing.lg,
   },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  header: {
-    paddingTop: spacing.md,
-    paddingBottom: spacing.sm,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'baseline',
-  },
-  mark: { fontSize: 22, fontWeight: '500', color: colors.text, letterSpacing: -0.3 },
-  langRow: { flexDirection: 'row', gap: 14 },
-  lang: { fontSize: 13, color: colors.muted },
-  langOn: { color: colors.text, textDecorationLine: 'underline' },
   syncBanner: {
+    marginHorizontal: spacing.lg,
+    marginTop: spacing.sm,
     marginBottom: spacing.sm,
     paddingVertical: 10,
     paddingHorizontal: 12,
@@ -330,44 +295,8 @@ const styles = StyleSheet.create({
   showAll: { alignSelf: 'flex-end', marginBottom: spacing.sm },
   showAllText: { fontSize: 12, color: colors.muted, textDecorationLine: 'underline' },
   filterEmpty: { paddingVertical: spacing.lg },
-  verificationHint: { fontSize: 12, lineHeight: 17, color: colors.muted, marginTop: 3 },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   empty: { paddingTop: spacing.xl },
   emptyTitle: { fontSize: 18, color: colors.text },
   emptyBody: { marginTop: 8, fontSize: 15, color: colors.muted, lineHeight: 22 },
-  footer: {
-    paddingTop: spacing.sm,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.line,
-    backgroundColor: colors.bg,
-    gap: 10,
-  },
-  profileRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-  },
-  profilePressed: { opacity: 0.7, backgroundColor: '#F0EBE3' },
-  avatar: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: colors.bg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarLetter: { fontSize: 14, fontWeight: '600', color: colors.text },
-  profileText: { flex: 1 },
-  profileLabel: { fontSize: 12, color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
-  verifiedRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  profileEmail: { marginTop: 2, fontSize: 14, color: colors.text, fontWeight: '500' },
-  chevron: { fontSize: 22, color: colors.muted, lineHeight: 24 },
 });

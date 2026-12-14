@@ -48,7 +48,7 @@ export function RootNavigator() {
         {gate === 'unlocked' ? (
           <>
             <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
-            <Stack.Screen name="Account" component={AccountScreen} options={{ title: t.account }} />
+            <Stack.Screen name="Account" component={AccountScreen} options={{ headerShown: false }} />
             <Stack.Screen
               name="ArchivedAssets"
               component={ArchivedAssetsScreen}

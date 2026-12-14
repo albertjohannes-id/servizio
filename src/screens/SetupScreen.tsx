@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppLogo } from '../components/AppLogo';
+import { LanguageBadge, toggleLanguage } from '../components/LanguageBadge';
 import { Copyright } from '../components/Copyright';
 import { PinPad } from '../components/PinPad';
 import { PrimaryButton } from '../components/PrimaryButton';
@@ -232,15 +233,10 @@ export function SetupScreen() {
         <View>
           <View style={styles.top}>
             <AppLogo size={64} />
-            <View style={styles.langRow}>
-              {(['en', 'id'] as const).map((lang) => (
-                <Pressable key={lang} onPress={() => setLanguage(lang)} hitSlop={8}>
-                  <Text style={[styles.lang, state.language === lang && styles.langOn]}>
-                    {lang.toUpperCase()}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
+            <LanguageBadge
+              language={state.language}
+              onPress={() => setLanguage(toggleLanguage(state.language))}
+            />
           </View>
           <Text style={styles.mark}>{markTitle}</Text>
           {step === 'email' ? <Text style={styles.lead}>{t.setupLead}</Text> : null}
@@ -389,9 +385,6 @@ const styles = StyleSheet.create({
   },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   mark: { marginTop: spacing.md, fontSize: 28, fontWeight: '500', color: colors.text, letterSpacing: -0.4 },
-  langRow: { flexDirection: 'row', gap: 14, paddingTop: 8 },
-  lang: { fontSize: 13, color: colors.muted },
-  langOn: { color: colors.text, textDecorationLine: 'underline' },
   lead: { marginTop: 10, fontSize: 17, color: colors.muted, lineHeight: 24, maxWidth: 320 },
   form: { gap: 4 },
   pinBlock: { alignItems: 'center', gap: spacing.md },

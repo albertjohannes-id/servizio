@@ -13,6 +13,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.2.9',
+    date: '2026-12-14',
+    en: [
+      'Home and Account now have a top bar and a floating bar at the bottom: Home, Add, and Account.',
+      'Language is one badge. Tap EN to switch to ID, and tap again to switch back.',
+      'Tap the version in the top bar to open what changed in each version.',
+    ],
+    id: [
+      'Beranda dan Akun kini punya bilah atas dan bilah mengambang di bawah: Beranda, Tambah, dan Akun.',
+      'Bahasa kini satu lencana. Ketuk EN untuk ganti ke ID, ketuk lagi untuk kembali.',
+      'Ketuk versi di bilah atas untuk membuka daftar perubahan tiap versi.',
+    ],
+  },
+  {
     version: '1.2.8',
     date: '2026-12-14',
     en: [

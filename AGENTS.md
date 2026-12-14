@@ -30,7 +30,7 @@ Servizio is a **personal Asset Command Center** (not a shop marketplace, not a s
 - First run: start empty (primary) or load sample data.
 - Setup: **Enter** submits the email field (Continue) and the verification-code field (Verify); same for the code field when verifying on Account. Both guard against double submit while busy.
 - Existing verified email: after OTP + new local PIN, cloud data **loads automatically** (no "use cloud or start empty" choice). The Use cloud / Keep mine choice only appears on a real sync conflict in Account.
-- **What's new**: `src/data/changelog.ts` lists every version in plain EN + ID bullets; shown in a modal (`WhatsNewModal`) once per version on Home, and anytime from Account → What's new. New installs are marked as seen at setup.
+- **What's new**: `src/data/changelog.ts` lists every version in plain EN + ID bullets; shown in a modal (`WhatsNewModal`) once per version on Home, and anytime by tapping the version in the top bar or Account → What's new. New installs are marked as seen at setup.
 - Copy: EN/ID. Public footer mark is **Inovateks** only (no legal entity names).
 - Required fields on submit forms: `FieldLabel` + `required` prop on field components; hint `requiredHint`.
 - Seed vendors (merged into existing local data by name/id): Shop And Drive, Bengkel Bos, Mister Oli, B-Quik, Rotary Auto, Jaya Teknik AC, Shell, TODA, Montir Panggilan Mas Hasan.
@@ -53,7 +53,7 @@ Servizio is a **personal Asset Command Center** (not a shop marketplace, not a s
 
 ## Versioning and releases
 
-- Semver. `package.json` `version` is the source; `src/version.ts` exports it as `APP_VERSION` (shown on Account and in the What's new modal). Keep `app.json` `expo.version` equal.
+- Semver. `package.json` `version` is the source; `src/version.ts` exports it as `APP_VERSION` (shown in the top bar, on Account, and in the What's new modal). Tapping the top-bar version opens that modal. Keep `app.json` `expo.version` equal.
 - Git tags are annotated and named `vX.Y.Z` (`v1.0.0`, `v1.1.0`, `v1.2.0`, …) on the commit that ships the version.
 - Every user-visible release needs a **new top entry** in `src/data/changelog.ts` (`version`, `date`, `en[]`, `id[]`): short, plain sentences, no jargon.
 - To release:
@@ -125,5 +125,5 @@ cd api && npm install && npm run db:local && npm run dev
 cd api && npm run deploy
 ```
 
-- Home: four schedule legend filters stay in one row; profile shows email verification status and links to Account for verification. Condition dropdown uses the same green/amber/red dots as tiles.
+- Home and Account share a sticky top bar (logo, version opens What's new, a language badge that toggles EN ↔ ID) and a floating tab pill (Home, Add, Account). The same badge is on setup and on Account → Language. Drill-in screens keep the back header and no tab pill. Email verification stays on Account. Condition dropdown uses the same green/amber/red dots as tiles.
 - Hashed web assets use immutable caching via `public/_headers`. `sw.js` and `manifest.webmanifest` are `no-cache` so an update is picked up. Keep HTML revalidated so deployments load the latest bundle.

@@ -9,12 +9,16 @@ import {
   View,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '../data/AuthContext';
 import { useAssets } from '../data/AssetContext';
 import { backupSummary, exportBackupFile, parseBackup, pickBackupFile } from '../data/backup';
 import { loadSyncMeta } from '../data/syncStorage';
 import { syncStatusLabel } from '../data/syncStatusLabel';
 import { dictionaries } from '../i18n/strings';
+import { AppTabBar, tabBarClearance } from '../components/AppTabBar';
+import { AppTopBar } from '../components/AppTopBar';
+import { LanguageBadge, toggleLanguage } from '../components/LanguageBadge';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { Copyright } from '../components/Copyright';
 import { TextField } from '../components/TextField';
@@ -82,6 +86,7 @@ export function AccountScreen({ navigation }: Props) {
     resolveSyncUseCloud,
   } = useAssets();
   const t = dictionaries[state.language];
+  const insets = useSafeAreaInsets();
   const [busy, setBusy] = useState<'export' | 'import' | 'verify' | 'sync' | 'logout' | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [devTaps, setDevTaps] = useState(0);
@@ -258,7 +263,16 @@ export function AccountScreen({ navigation }: Props) {
   };
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <SafeAreaView style={styles.screen} edges={['top']}>
+    <AppTopBar
+      language={state.language}
+      onLanguage={setLanguage}
+      onWhatsNew={() => setWhatsNewOpen(true)}
+    />
+    <ScrollView
+      style={styles.scroll}
+      contentContainerStyle={[styles.content, { paddingBottom: tabBarClearance(insets.bottom) }]}
+    >
       <View style={styles.profile}>
         <View style={styles.avatar}>
           <Text style={styles.avatarLetter}>{(email?.[0] ?? 'S').toUpperCase()}</Text>
@@ -432,19 +446,15 @@ export function AccountScreen({ navigation }: Props) {
       </View>
 
       <Text style={styles.sectionLabel}>{t.language}</Text>
-      <View style={styles.langRow}>
-        {(['en', 'id'] as const).map((lang) => (
-          <Pressable
-            key={lang}
-            onPress={() => setLanguage(lang)}
-            style={[styles.langChip, state.language === lang && styles.langChipOn]}
-          >
-            <Text style={[styles.langChipText, state.language === lang && styles.langChipTextOn]}>
-              {lang.toUpperCase()}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t.langBadgeA11y}
+        onPress={() => setLanguage(toggleLanguage(state.language))}
+        style={({ pressed }) => [styles.group, styles.langToggle, pressed && styles.menuPressed]}
+      >
+        <Text style={styles.menuTitle}>{t.langCurrent}</Text>
+        <LanguageBadge language={state.language} />
+      </Pressable>
 
       <Text style={styles.sectionLabel}>{t.securitySection}</Text>
       <View style={styles.group}>
@@ -507,11 +517,21 @@ export function AccountScreen({ navigation }: Props) {
         onClose={() => setInstallOpen(false)}
       />
     </ScrollView>
+    <AppTabBar
+      language={state.language}
+      active="account"
+      onPress={(tab) => {
+        if (tab === 'home') navigation.popTo('Home');
+        if (tab === 'add') navigation.navigate('AddEditAsset');
+      }}
+    />
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
+  scroll: { flex: 1 },
   content: { padding: spacing.lg, paddingBottom: spacing.xl },
   profile: { flexDirection: 'row', gap: spacing.md, alignItems: 'center' },
   avatar: {
@@ -562,6 +582,13 @@ const styles = StyleSheet.create({
   chevron: { fontSize: 22, color: colors.muted, lineHeight: 24 },
   divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.line, marginLeft: spacing.md },
   message: { marginTop: spacing.sm, fontSize: 13, color: colors.ok },
+  langToggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: spacing.md,
+    paddingVertical: 14,
+  },
   langRow: { flexDirection: 'row', gap: spacing.sm },
   langChip: {
     paddingHorizontal: 14,

@@ -38,6 +38,7 @@ Without Resend, local OTP is returned as `devOtp` in the JSON (`ALLOW_OTP_IN_RES
 - **Dual schedule** for vehicles: track by **date**, by **km**, or **both** — or **Not yet** (register first, add reminders later via Edit or from the first routine service; default for new assets).
 - Home dashboard: status-colored tiles with plain-language maintenance lines, e.g. `Service in 45 days` and `Service in 500 km`. Compact 3-column grid merges both into one line (`In 45 days · 500 km`).
 - Account → Appearance chooses **2 or 3** tiles per row (bigger pictures in the 3-column layout).
+- Home and Account share a top bar (logo, tappable version, language badge) and a floating bottom bar: Home, Add, Account. The badge shows **EN** or **ID** and switches on each tap. The same badge is on the setup screen.
 - **Installable on the web** (https://servizio.ai.id): home-screen icon, offline app shell, and an install prompt. Chrome and Android get the browser install dialog. iPhone and iPad get step-by-step Safari instructions (Share, then Add to Home Screen). Account also has Install app.
 - The four status labels above the tiles (Overdue, Due soon, On track, No schedule) are **filters**: all on by default, tap one to show only that group, tap more to add, "Show all" to reset.
 - **Log service** — single manual form: service date, **routine vs one-off** (one-off does not change schedule), next due date with **+1m…+6m** shortcuts from service date (one row, even on small phones), optional next km, notes, cost, receipt + service-tag photos (tap to view full size), vendor.
@@ -47,7 +48,7 @@ Without Resend, local OTP is returned as `devOtp` in the JSON (`ALLOW_OTP_IN_RES
 - Required fields marked with `*` on submit forms.
 - English / Indonesian.
 - Offline edits stay on device until the next successful sync.
-- **What's new:** a simple per-version changelog modal (shown once after an update, and always available under Account). Source: `src/data/changelog.ts`.
+- **What's new:** a simple per-version changelog modal (shown once after an update, anytime from the version in the top bar, and under Account). Source: `src/data/changelog.ts`.
 
 ## Data
 
@@ -81,7 +82,7 @@ See [docs/hosting.md](docs/hosting.md). Notifications are native-only; web uses 
 
 ## Versions and releases
 
-Semver, tagged in git as `vX.Y.Z` (`v1.0.0` first release, `v1.1.0` cloud sync and photos, `v1.2.0` auto-restore and What's new, `v1.2.7` installable web app). To ship a version: add a top entry to `src/data/changelog.ts` (plain EN + ID bullets), bump `package.json` and `app.json`, run `npm run release:check`, commit, then `git tag -a vX.Y.Z -m "Servizio vX.Y.Z"` and `git push origin main --follow-tags`. Details in [AGENTS.md](AGENTS.md).
+Semver, tagged in git as `vX.Y.Z` (`v1.0.0` first release, `v1.1.0` cloud sync and photos, `v1.2.0` auto-restore and What's new, `v1.2.7` installable web app, `v1.2.9` top bar and floating tabs). To ship a version: add a top entry to `src/data/changelog.ts` (plain EN + ID bullets), bump `package.json` and `app.json`, run `npm run release:check`, commit, then `git tag -a vX.Y.Z -m "Servizio vX.Y.Z"` and `git push origin main --follow-tags`. Details in [AGENTS.md](AGENTS.md).
 
 ## License
 

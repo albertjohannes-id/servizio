@@ -18,8 +18,12 @@ export function MonthQuickPick({
   return (
     <View style={styles.wrap}>
       <Text style={styles.hint}>{t.monthQuickHint}</Text>
-      <View style={styles.row}>
-        {[1, 2, 3, 4, 5, 6].map((months) => {
+      {[
+        [1, 3, 6],
+        [12, 18, 24],
+      ].map((row) => (
+      <View key={row[0]} style={styles.row}>
+        {row.map((months) => {
           const iso = addMonthsIso(baseDate, months);
           const on = iso === selected;
           return (
@@ -37,6 +41,7 @@ export function MonthQuickPick({
           );
         })}
       </View>
+      ))}
     </View>
   );
 }

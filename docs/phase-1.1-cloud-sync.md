@@ -288,3 +288,4 @@ Do **not** put photos in D1 (≈1 MB statement limit). Do **not** use Zoho Mail 
 | 2026-12-14 | v1.2.7: web app is installable (manifest, service worker, home-screen icons, install prompt). The worker caches the app shell and leaves the API on the network. No API contract change |
 | 2026-12-14 | v1.2.8: guides match that installable app (Cloudflare build runs `npm run export:web` so the manifest link is in the HTML) |
 | 2026-12-14 | v1.2.9: Home and Account use a top bar and a floating Home / Add / Account bar. Language is one EN/ID badge. Tapping the version opens the changelog. No API change |
+| 2026-12-15 | v1.2.10: receipt and service tag accept a photo or a PDF (`application/pdf`, 8MB). Next-service chips are 1, 3, 6, 12, 18, and 24 months. Account drops the language row, What's new row, and the version line under Log out. API media allow-list changed |

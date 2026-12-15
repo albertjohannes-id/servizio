@@ -13,6 +13,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.2.10',
+    date: '2026-12-15',
+    en: [
+      'A receipt or a service tag can now be a photo or a PDF.',
+      'Next-service shortcuts are 1, 3, 6, 12, 18, and 24 months.',
+      'Account no longer repeats language, what changed, or the version. Those stay in the top bar.',
+    ],
+    id: [
+      'Nota atau stiker servis kini bisa berupa foto atau PDF.',
+      'Pintasan servis berikutnya kini 1, 3, 6, 12, 18, dan 24 bulan.',
+      'Akun tidak lagi mengulang bahasa, daftar perubahan, atau versi. Semuanya tetap di bilah atas.',
+    ],
+  },
+  {
     version: '1.2.9',
     date: '2026-12-14',
     en: [

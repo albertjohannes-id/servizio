@@ -13,7 +13,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useAssets } from '../data/AssetContext';
-import { pickImage } from '../data/pickImage';
+import { pickImage, pickPdf } from '../data/pickImage';
 import { brandModelLine, formatInt, formatKm, yearLine } from '../domain/format';
 import { TYPE_IMAGES } from '../data/typeImages';
 import { DEFAULT_INTERVALS } from '../data/seed';
@@ -21,7 +21,7 @@ import { formatDate, formatDateTime, isScheduleTracked, maintenanceSummary, reso
 import { AssetChange, ChangeField } from '../domain/types';
 import { Dictionary, dictionaries } from '../i18n/strings';
 import { PrimaryButton } from '../components/PrimaryButton';
-import { TappablePhoto } from '../components/TappablePhoto';
+import { MediaField } from '../components/MediaField';
 import { RootStackParamList } from '../navigation/types';
 import { colors, spacing } from '../theme';
 
@@ -326,64 +326,82 @@ export function AssetDetailScreen({ navigation, route }: Props) {
                   <DetailRow label={t.notes} value={openLog.notes?.trim() ? openLog.notes : t.noNotes} />
                   <DetailRow label={t.loggedAt} value={formatDateTime(openLog.createdAt)} />
                 </View>
-                <View style={styles.photoBlock}>
-                  <Text style={styles.detailLabel}>{t.receipt}</Text>
-                  {openLog.receiptUri ? (
-                    <TappablePhoto
-                      uri={openLog.receiptUri}
-                      style={styles.sheetPhoto}
-                      accessibilityLabel={t.receipt}
-                    />
-                  ) : null}
-                  {canEditPhotos ? (
-                    <View style={styles.photoActions}>
-                      <PrimaryButton
-                        label={openLog.receiptUri ? t.changeReceipt : t.receipt}
-                        variant="ghost"
-                        onPress={async () => {
-                          const uri = await pickImage(false);
-                          if (uri) updateLogPhotos(openLog.id, { receiptUri: uri });
-                        }}
-                      />
-                      {openLog.receiptUri ? (
-                        <PrimaryButton
-                          label={t.removeReceipt}
-                          variant="ghost"
-                          onPress={() => updateLogPhotos(openLog.id, { receiptUri: null })}
-                        />
-                      ) : null}
-                    </View>
-                  ) : null}
-                </View>
-                <View style={styles.photoBlock}>
-                  <Text style={styles.detailLabel}>{t.serviceTag}</Text>
-                  {openLog.serviceTagUri ? (
-                    <TappablePhoto
-                      uri={openLog.serviceTagUri}
-                      style={styles.sheetPhoto}
-                      accessibilityLabel={t.serviceTag}
-                    />
-                  ) : null}
-                  {canEditPhotos ? (
-                    <View style={styles.photoActions}>
-                      <PrimaryButton
-                        label={openLog.serviceTagUri ? t.changeServiceTag : t.serviceTag}
-                        variant="ghost"
-                        onPress={async () => {
-                          const uri = await pickImage(Platform.OS !== 'web');
-                          if (uri) updateLogPhotos(openLog.id, { serviceTagUri: uri });
-                        }}
-                      />
-                      {openLog.serviceTagUri ? (
-                        <PrimaryButton
-                          label={t.removeServiceTag}
-                          variant="ghost"
-                          onPress={() => updateLogPhotos(openLog.id, { serviceTagUri: null })}
-                        />
-                      ) : null}
-                    </View>
-                  ) : null}
-                </View>
+                {canEditPhotos || openLog.receiptUri ? (
+                  <MediaField
+                    title={t.receipt}
+                    hint={t.receiptHint}
+                    uri={openLog.receiptUri}
+                    contentType={openLog.receiptContentType}
+                    readOnly={!canEditPhotos}
+                    photoLabel={t.attachPhoto}
+                    pdfLabel={t.attachPdf}
+                    cameraLabel={t.attachCamera}
+                    openPdfLabel={t.openPdf}
+                    removeLabel={t.removeFile}
+                    onPhoto={async () => {
+                      const file = await pickImage(false);
+                      if (file) {
+                        updateLogPhotos(openLog.id, {
+                          receiptUri: file.uri,
+                          receiptContentType: file.contentType,
+                        });
+                      }
+                    }}
+                    onPdf={async () => {
+                      const file = await pickPdf();
+                      if (file) {
+                        updateLogPhotos(openLog.id, {
+                          receiptUri: file.uri,
+                          receiptContentType: file.contentType,
+                        });
+                      }
+                    }}
+                    onClear={() => updateLogPhotos(openLog.id, { receiptUri: null })}
+                  />
+                ) : null}
+                {canEditPhotos || openLog.serviceTagUri ? (
+                  <MediaField
+                    title={t.serviceTag}
+                    hint={t.serviceTagHint}
+                    uri={openLog.serviceTagUri}
+                    contentType={openLog.serviceTagContentType}
+                    readOnly={!canEditPhotos}
+                    allowCamera={Platform.OS !== 'web'}
+                    photoLabel={t.attachPhoto}
+                    pdfLabel={t.attachPdf}
+                    cameraLabel={t.attachCamera}
+                    openPdfLabel={t.openPdf}
+                    removeLabel={t.removeFile}
+                    onPhoto={async () => {
+                      const file = await pickImage(false);
+                      if (file) {
+                        updateLogPhotos(openLog.id, {
+                          serviceTagUri: file.uri,
+                          serviceTagContentType: file.contentType,
+                        });
+                      }
+                    }}
+                    onPdf={async () => {
+                      const file = await pickPdf();
+                      if (file) {
+                        updateLogPhotos(openLog.id, {
+                          serviceTagUri: file.uri,
+                          serviceTagContentType: file.contentType,
+                        });
+                      }
+                    }}
+                    onCamera={async () => {
+                      const file = await pickImage(true);
+                      if (file) {
+                        updateLogPhotos(openLog.id, {
+                          serviceTagUri: file.uri,
+                          serviceTagContentType: file.contentType,
+                        });
+                      }
+                    }}
+                    onClear={() => updateLogPhotos(openLog.id, { serviceTagUri: null })}
+                  />
+                ) : null}
                 <PrimaryButton
                   label={t.done}
                   onPress={() => {

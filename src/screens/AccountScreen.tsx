@@ -18,7 +18,6 @@ import { syncStatusLabel } from '../data/syncStatusLabel';
 import { dictionaries } from '../i18n/strings';
 import { AppTabBar, tabBarClearance } from '../components/AppTabBar';
 import { AppTopBar } from '../components/AppTopBar';
-import { LanguageBadge, toggleLanguage } from '../components/LanguageBadge';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { Copyright } from '../components/Copyright';
 import { TextField } from '../components/TextField';
@@ -29,7 +28,6 @@ import { InstallSheet } from '../components/InstallPrompt';
 import { WhatsNewModal } from '../components/WhatsNewModal';
 import { installKind, subscribeInstall } from '../pwa/register';
 import { RootStackParamList } from '../navigation/types';
-import { APP_VERSION } from '../version';
 import { colors, spacing } from '../theme';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Account'>;
@@ -445,17 +443,6 @@ export function AccountScreen({ navigation }: Props) {
         ))}
       </View>
 
-      <Text style={styles.sectionLabel}>{t.language}</Text>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t.langBadgeA11y}
-        onPress={() => setLanguage(toggleLanguage(state.language))}
-        style={({ pressed }) => [styles.group, styles.langToggle, pressed && styles.menuPressed]}
-      >
-        <Text style={styles.menuTitle}>{t.langCurrent}</Text>
-        <LanguageBadge language={state.language} />
-      </Pressable>
-
       <Text style={styles.sectionLabel}>{t.securitySection}</Text>
       <View style={styles.group}>
         <MenuRow title={t.lockApp} subtitle={t.lockAppHint} onPress={() => void lock()} danger />
@@ -470,14 +457,6 @@ export function AccountScreen({ navigation }: Props) {
           />
         </View>
       ) : null}
-
-      <View style={[styles.group, styles.aboutGroup]}>
-        <MenuRow
-          title={t.whatsNew}
-          subtitle={`v${APP_VERSION} · ${t.whatsNewHint}`}
-          onPress={() => setWhatsNewOpen(true)}
-        />
-      </View>
 
       <View style={[styles.group, styles.aboutGroup]}>
         <MenuRow
@@ -499,12 +478,9 @@ export function AccountScreen({ navigation }: Props) {
         </View>
       ) : null}
 
-      <View style={styles.footer}>
-        <Pressable onPress={() => setDevTaps((n) => n + 1)} hitSlop={8}>
-          <Text style={styles.version}>{t.appVersion.replace('{version}', APP_VERSION)}</Text>
-        </Pressable>
+      <Pressable style={styles.footer} onPress={() => setDevTaps((n) => n + 1)} hitSlop={8}>
         <Copyright />
-      </View>
+      </Pressable>
 
       <WhatsNewModal
         visible={whatsNewOpen}
@@ -582,13 +558,6 @@ const styles = StyleSheet.create({
   chevron: { fontSize: 22, color: colors.muted, lineHeight: 24 },
   divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.line, marginLeft: spacing.md },
   message: { marginTop: spacing.sm, fontSize: 13, color: colors.ok },
-  langToggle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.md,
-    paddingVertical: 14,
-  },
   langRow: { flexDirection: 'row', gap: spacing.sm },
   langChip: {
     paddingHorizontal: 14,
@@ -603,8 +572,7 @@ const styles = StyleSheet.create({
   langChipTextOn: { color: colors.primaryText },
   misc: { marginTop: spacing.lg, alignItems: 'flex-start' },
   debugButton: { paddingHorizontal: 0, minHeight: 36 },
-  footer: { marginTop: spacing.xl, gap: 8 },
-  version: { fontSize: 12, color: colors.muted },
+  footer: { marginTop: spacing.xl },
   verifyBox: { padding: spacing.md, gap: spacing.sm },
   cancelLink: { fontSize: 14, color: colors.muted, textDecorationLine: 'underline' },
   linkDisabled: { opacity: 0.45, textDecorationLine: 'none' },

@@ -68,6 +68,8 @@ export async function loadState(): Promise<AppState> {
       logs: (parsed.logs ?? []).map((log) => ({
         ...log,
         serviceTagUri: log.serviceTagUri ?? null,
+        receiptContentType: log.receiptContentType ?? null,
+        serviceTagContentType: log.serviceTagContentType ?? null,
         serviceKind: log.serviceKind === 'one_time' ? 'one_time' : 'routine',
       })),
       assets: (parsed.assets ?? []).map((a) =>

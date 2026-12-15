@@ -18,14 +18,14 @@ Sync **both** service-log photos (receipt and service tag) through Cloudflare R2
 
 ## API
 
-- `PUT /media?kind=receipt|service_tag&logId=` — Bearer auth, body = image bytes, max 5MB
+- `PUT /media?kind=receipt|service_tag&logId=` — Bearer auth, body = image or PDF bytes, max 8MB (`image/jpeg`, `image/png`, `image/webp`, `image/heic`, `application/pdf`)
 - `GET /media?key=` — Bearer auth; key must be under `users/{userId}/`
 - `GET /health` → `{ photos: true }` when R2 is bound
 
 ## Client flow
 
-1. **Log Service** can attach receipt and/or service tag when creating a log.
-2. **Service history** detail sheet can attach / change / remove either photo later (`updateLogPhotos` → marks sync dirty).
+1. **Log Service** can attach a receipt and/or service tag as a photo or a PDF when creating a log. Content type is stored on the log (`receiptContentType`, `serviceTagContentType`).
+2. **Service history** detail sheet can attach / change / remove either file later (`updateLogPhotos` → marks sync dirty). PDFs open in a new tab on web.
 3. On dirty sync: `uploadPendingPhotos` → rewrite URIs to `r2:` → `stripLocalPhotoUris` → `PUT /sync`.
 4. `TappablePhoto` resolves `r2:` via `GET /media` → object URL (web) / display URI.
 

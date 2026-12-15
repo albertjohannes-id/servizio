@@ -65,7 +65,9 @@ interface AssetContextValue {
     notes: string;
     cost: number | null;
     receiptUri: string | null;
+    receiptContentType?: string | null;
     serviceTagUri: string | null;
+    serviceTagContentType?: string | null;
     vendorId: string | null;
     vendorName: string | null;
     nextServiceAt?: string;
@@ -79,7 +81,12 @@ interface AssetContextValue {
   /** Attach, replace, or clear photos on an existing service log (marks sync dirty). */
   updateLogPhotos: (
     logId: string,
-    patch: { receiptUri?: string | null; serviceTagUri?: string | null }
+    patch: {
+      receiptUri?: string | null;
+      receiptContentType?: string | null;
+      serviceTagUri?: string | null;
+      serviceTagContentType?: string | null;
+    }
   ) => void;
   addVendor: (name: string) => Vendor;
   track: (eventType: string, payload?: Record<string, unknown>) => void;
@@ -456,7 +463,9 @@ export function AssetProvider({ children }: { children: React.ReactNode }) {
           notes: input.notes,
           cost: input.cost,
           receiptUri: input.receiptUri,
+          receiptContentType: input.receiptContentType ?? null,
           serviceTagUri: input.serviceTagUri,
+          serviceTagContentType: input.serviceTagContentType ?? null,
           vendorId: input.vendorId,
           vendorName: input.vendorName,
           createdAt: new Date().toISOString(),
@@ -499,8 +508,20 @@ export function AssetProvider({ children }: { children: React.ReactNode }) {
             if (log.id !== logId) return log;
             return {
               ...log,
-              ...(patch.receiptUri !== undefined ? { receiptUri: patch.receiptUri } : {}),
-              ...(patch.serviceTagUri !== undefined ? { serviceTagUri: patch.serviceTagUri } : {}),
+              ...(patch.receiptUri !== undefined
+                ? {
+                    receiptUri: patch.receiptUri,
+                    receiptContentType: patch.receiptUri ? patch.receiptContentType ?? null : null,
+                  }
+                : {}),
+              ...(patch.serviceTagUri !== undefined
+                ? {
+                    serviceTagUri: patch.serviceTagUri,
+                    serviceTagContentType: patch.serviceTagUri
+                      ? patch.serviceTagContentType ?? null
+                      : null,
+                  }
+                : {}),
             };
           }),
         }));

@@ -19,8 +19,8 @@ Servizio is a **personal Asset Command Center** (not a shop marketplace, not a s
 - **Log service** — single manual form (no OCR):
   - Service date (required), **routine vs one-off** (`serviceKind`: `routine` | `one_time`).
   - Routine: updates next due date and/or next km depending on asset setup; one-off does not change schedule.
-  - Next service date: date picker + **+1m…+6m** quick chips (`+1bln…` in ID) from service date. The six chips share one row (`flex: 1`, no wrap); keep labels short so they fit a 320px screen unclipped.
-  - Optional notes, cost, **receipt** and **service tag** photos (tap for full screen), vendor.
+  - Next service date: date picker + quick chips **+1, +3, +6, +12, +18, +24** months from the service date (`+1bln`… in ID), two rows of three.
+  - Optional notes, cost, **receipt** and **service tag** as a photo or a PDF (photos open full screen; PDFs open in a new tab), vendor.
 - **Log km** — separate screen from Log service; updates `usageCurrent` only (change history). Available for **km-capable kinds** (car / motorcycle / bike) even if schedule is still **Not yet** (does not force `usageEnabled`).
 - OTP email via **Resend** (`noreply@inovateks.id` in prod). Client shows **Resend code** with ~45s cooldown; codes expire in **10 minutes** (server-enforced).
   - Email format (Gmail detection, `sendResend` in `api/src/auth.ts`): subject `Your verification code is 123456`; the body repeats the code once, as the first line `Your verification code is 123456` (standard phrasing, plain text, no styled box or letter-spacing); a fallback line tells the user to copy the code and paste it into Servizio if no suggestion appears; the plain-text part mirrors the HTML. **Do not add a "Copy" button to the email**: email clients strip JavaScript, so it cannot copy to the clipboard.
@@ -30,7 +30,7 @@ Servizio is a **personal Asset Command Center** (not a shop marketplace, not a s
 - First run: start empty (primary) or load sample data.
 - Setup: **Enter** submits the email field (Continue) and the verification-code field (Verify); same for the code field when verifying on Account. Both guard against double submit while busy.
 - Existing verified email: after OTP + new local PIN, cloud data **loads automatically** (no "use cloud or start empty" choice). The Use cloud / Keep mine choice only appears on a real sync conflict in Account.
-- **What's new**: `src/data/changelog.ts` lists every version in plain EN + ID bullets; shown in a modal (`WhatsNewModal`) once per version on Home, and anytime by tapping the version in the top bar or Account → What's new. New installs are marked as seen at setup.
+- **What's new**: `src/data/changelog.ts` lists every version in plain EN + ID bullets; shown in a modal (`WhatsNewModal`) once per version on Home, and anytime by tapping the version in the top bar. New installs are marked as seen at setup. Account does not repeat language, What's new, or the version line.
 - Copy: EN/ID. Public footer mark is **Inovateks** only (no legal entity names).
 - Required fields on submit forms: `FieldLabel` + `required` prop on field components; hint `requiredHint`.
 - Seed vendors (merged into existing local data by name/id): Shop And Drive, Bengkel Bos, Mister Oli, B-Quik, Rotary Auto, Jaya Teknik AC, Shell, TODA, Montir Panggilan Mas Hasan.
@@ -53,7 +53,7 @@ Servizio is a **personal Asset Command Center** (not a shop marketplace, not a s
 
 ## Versioning and releases
 
-- Semver. `package.json` `version` is the source; `src/version.ts` exports it as `APP_VERSION` (shown in the top bar, on Account, and in the What's new modal). Tapping the top-bar version opens that modal. Keep `app.json` `expo.version` equal.
+- Semver. `package.json` `version` is the source; `src/version.ts` exports it as `APP_VERSION` (shown in the top bar and in the What's new modal). Tapping the top-bar version opens that modal. Keep `app.json` `expo.version` equal.
 - Git tags are annotated and named `vX.Y.Z` (`v1.0.0`, `v1.1.0`, `v1.2.0`, …) on the commit that ships the version.
 - Every user-visible release needs a **new top entry** in `src/data/changelog.ts` (`version`, `date`, `en[]`, `id[]`): short, plain sentences, no jargon.
 - To release:
@@ -125,5 +125,5 @@ cd api && npm install && npm run db:local && npm run dev
 cd api && npm run deploy
 ```
 
-- Home and Account share a sticky top bar (logo, version opens What's new, a language badge that toggles EN ↔ ID) and a floating tab pill (Home, Add, Account). The same badge is on setup and on Account → Language. Drill-in screens keep the back header and no tab pill. Email verification stays on Account. Condition dropdown uses the same green/amber/red dots as tiles.
+- Home and Account share a sticky top bar (logo, version opens What's new, a language badge that toggles EN ↔ ID) and a floating tab pill (Home, Add, Account). The same badge is on setup. Drill-in screens keep the back header and no tab pill. Email verification stays on Account. Condition dropdown uses the same green/amber/red dots as tiles.
 - Hashed web assets use immutable caching via `public/_headers`. `sw.js` and `manifest.webmanifest` are `no-cache` so an update is picked up. Keep HTML revalidated so deployments load the latest bundle.

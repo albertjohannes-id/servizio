@@ -48,8 +48,11 @@ export interface ServiceLog {
   notes: string;
   cost: number | null;
   receiptUri: string | null;
-  /** Workshop service tag / stiker servis photo (schedule source, not a receipt) */
+  /** `application/pdf` or an image type. Missing means an image from older logs. */
+  receiptContentType?: string | null;
+  /** Workshop service tag / stiker servis (photo or PDF). */
   serviceTagUri: string | null;
+  serviceTagContentType?: string | null;
   vendorId: string | null;
   vendorName: string | null;
   createdAt: string;

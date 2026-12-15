@@ -1,8 +1,15 @@
 import { Env, error, nid } from './util';
 import { sessionFromAccess } from './auth';
 
-const MAX_BYTES = 5 * 1024 * 1024;
-const ALLOWED_TYPES = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/heic']);
+const MAX_BYTES = 8 * 1024 * 1024;
+const ALLOWED_TYPES = new Set([
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp',
+  'image/heic',
+  'application/pdf',
+]);
 
 function bearer(req: Request): string | null {
   const h = req.headers.get('authorization') || '';
@@ -11,6 +18,7 @@ function bearer(req: Request): string | null {
 }
 
 function extFor(contentType: string): string {
+  if (contentType.includes('pdf')) return 'pdf';
   if (contentType.includes('png')) return 'png';
   if (contentType.includes('webp')) return 'webp';
   if (contentType.includes('heic')) return 'heic';

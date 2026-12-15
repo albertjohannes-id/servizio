@@ -28,3 +28,9 @@ export function r2KeyFromUri(uri: string): string | null {
   if (!isR2Uri(uri)) return null;
   return uri.slice(R2_URI_PREFIX.length);
 }
+
+export function isPdfMedia(uri: string | null | undefined, contentType?: string | null): boolean {
+  if (contentType?.toLowerCase().includes('pdf')) return true;
+  if (!uri) return false;
+  return /\.pdf($|\?)/i.test(uri);
+}

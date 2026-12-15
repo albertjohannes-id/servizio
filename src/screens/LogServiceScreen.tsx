@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useAssets } from '../data/AssetContext';
-import { pickImage } from '../data/pickImage';
+import { pickImage, pickPdf } from '../data/pickImage';
 import { DEFAULT_INTERVALS } from '../data/seed';
 import { addDaysIso, isScheduleTracked, todayIso } from '../domain/status';
 import { ServiceLogKind } from '../domain/types';
@@ -18,7 +18,7 @@ import {
   scheduleModeFromAsset,
   scheduleModeToFlags,
 } from '../components/ScheduleModePicker';
-import { TappablePhoto } from '../components/TappablePhoto';
+import { MediaField } from '../components/MediaField';
 import { TextField } from '../components/TextField';
 import { NumberField } from '../components/NumberField';
 import { VendorPicker } from '../components/VendorPicker';
@@ -41,7 +41,9 @@ export function LogServiceScreen({ navigation, route }: Props) {
   const [notes, setNotes] = useState('');
   const [cost, setCost] = useState('');
   const [receiptUri, setReceiptUri] = useState<string | null>(null);
+  const [receiptContentType, setReceiptContentType] = useState<string | null>(null);
   const [serviceTagUri, setServiceTagUri] = useState<string | null>(null);
+  const [serviceTagContentType, setServiceTagContentType] = useState<string | null>(null);
   const [vendorId, setVendorId] = useState<string | null>(null);
   const [newVendor, setNewVendor] = useState('');
 
@@ -150,7 +152,9 @@ export function LogServiceScreen({ navigation, route }: Props) {
       notes: notes.trim(),
       cost: parseNumber(cost),
       receiptUri,
+      receiptContentType,
       serviceTagUri,
+      serviceTagContentType,
       vendorId: vid,
       vendorName: vname,
       nextServiceAt: showScheduleFields && tracksDate ? nextServiceAt : undefined,
@@ -241,38 +245,68 @@ export function LogServiceScreen({ navigation, route }: Props) {
         placeholder={formatInt(350000, state.language)}
       />
 
-      <View style={styles.block}>
-        <PrimaryButton
-          label={receiptUri ? t.receiptAttached : t.receipt}
-          variant="ghost"
-          onPress={async () => {
-            const uri = await pickImage(false);
-            if (uri) setReceiptUri(uri);
-          }}
-        />
-        {receiptUri ? (
-          <TappablePhoto uri={receiptUri} style={styles.receipt} accessibilityLabel={t.receipt} />
-        ) : null}
-      </View>
+      <MediaField
+        title={t.receipt}
+        hint={t.receiptHint}
+        uri={receiptUri}
+        contentType={receiptContentType}
+        photoLabel={t.attachPhoto}
+        pdfLabel={t.attachPdf}
+        cameraLabel={t.attachCamera}
+        openPdfLabel={t.openPdf}
+        removeLabel={t.removeFile}
+        onPhoto={async () => {
+          const file = await pickImage(false);
+          if (!file) return;
+          setReceiptUri(file.uri);
+          setReceiptContentType(file.contentType);
+        }}
+        onPdf={async () => {
+          const file = await pickPdf();
+          if (!file) return;
+          setReceiptUri(file.uri);
+          setReceiptContentType(file.contentType);
+        }}
+        onClear={() => {
+          setReceiptUri(null);
+          setReceiptContentType(null);
+        }}
+      />
 
-      <View style={styles.block}>
-        <Text style={styles.setupHint}>{t.serviceTagHint}</Text>
-        <PrimaryButton
-          label={serviceTagUri ? t.tagAttached : t.serviceTag}
-          variant="ghost"
-          onPress={async () => {
-            const uri = await pickImage(Platform.OS !== 'web');
-            if (uri) setServiceTagUri(uri);
-          }}
-        />
-        {serviceTagUri ? (
-          <TappablePhoto
-            uri={serviceTagUri}
-            style={styles.receipt}
-            accessibilityLabel={t.serviceTag}
-          />
-        ) : null}
-      </View>
+      <MediaField
+        title={t.serviceTag}
+        hint={t.serviceTagHint}
+        uri={serviceTagUri}
+        contentType={serviceTagContentType}
+        allowCamera={Platform.OS !== 'web'}
+        photoLabel={t.attachPhoto}
+        pdfLabel={t.attachPdf}
+        cameraLabel={t.attachCamera}
+        openPdfLabel={t.openPdf}
+        removeLabel={t.removeFile}
+        onPhoto={async () => {
+          const file = await pickImage(false);
+          if (!file) return;
+          setServiceTagUri(file.uri);
+          setServiceTagContentType(file.contentType);
+        }}
+        onPdf={async () => {
+          const file = await pickPdf();
+          if (!file) return;
+          setServiceTagUri(file.uri);
+          setServiceTagContentType(file.contentType);
+        }}
+        onCamera={async () => {
+          const file = await pickImage(true);
+          if (!file) return;
+          setServiceTagUri(file.uri);
+          setServiceTagContentType(file.contentType);
+        }}
+        onClear={() => {
+          setServiceTagUri(null);
+          setServiceTagContentType(null);
+        }}
+      />
 
       <VendorPicker
         vendors={state.vendors}

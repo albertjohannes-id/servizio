@@ -5,13 +5,23 @@ import { loadCloudSession } from './syncStorage';
 
 const displayCache = new Map<string, string>();
 
+function normalizeContentType(raw: string | null | undefined, fallback: string): string {
+  const type = (raw || '').split(';')[0]!.trim().toLowerCase();
+  if (!type || type === 'application/octet-stream') return fallback;
+  return type;
+}
+
 async function readLocalBytes(
-  uri: string
+  uri: string,
+  hint?: string | null
 ): Promise<{ buffer: ArrayBuffer; contentType: string } | null> {
   try {
     const res = await fetch(uri);
     if (!res.ok) return null;
-    const contentType = res.headers.get('content-type') || 'image/jpeg';
+    const fallback = hint || (uri.toLowerCase().includes('.pdf') ? 'application/pdf' : 'image/jpeg');
+    const contentType = hint?.toLowerCase().includes('pdf')
+      ? 'application/pdf'
+      : normalizeContentType(res.headers.get('content-type'), fallback);
     const buffer = await res.arrayBuffer();
     if (!buffer.byteLength) return null;
     return { buffer, contentType };
@@ -23,13 +33,14 @@ async function readLocalBytes(
 async function uploadOne(
   logId: string,
   kind: MediaKind,
-  uri: string | null
+  uri: string | null,
+  contentTypeHint?: string | null
 ): Promise<string | null> {
   if (!uri) return null;
   if (isR2Uri(uri)) return uri;
   if (!isLocalPhotoUri(uri)) return uri;
 
-  const local = await readLocalBytes(uri);
+  const local = await readLocalBytes(uri, contentTypeHint);
   if (!local) return uri; // keep local pointer if read fails
 
   try {
@@ -54,8 +65,13 @@ export async function uploadPendingPhotos(state: AppState): Promise<{
   let changed = false;
   const logs: ServiceLog[] = [];
   for (const log of state.logs) {
-    const receiptUri = await uploadOne(log.id, 'receipt', log.receiptUri);
-    const serviceTagUri = await uploadOne(log.id, 'service_tag', log.serviceTagUri);
+    const receiptUri = await uploadOne(log.id, 'receipt', log.receiptUri, log.receiptContentType);
+    const serviceTagUri = await uploadOne(
+      log.id,
+      'service_tag',
+      log.serviceTagUri,
+      log.serviceTagContentType
+    );
     if (receiptUri !== log.receiptUri || serviceTagUri !== log.serviceTagUri) changed = true;
     logs.push({ ...log, receiptUri, serviceTagUri });
   }

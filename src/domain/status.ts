@@ -53,9 +53,18 @@ export function addMonthsIso(isoDate: string, months: number): string {
   return todayIso(new Date(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate()));
 }
 
+/** Cars and motorcycles track distance. A bike does not. */
+export function supportsKm(type: Asset['type']): boolean {
+  return type === 'car' || type === 'motorcycle';
+}
+
+function kmApplies(asset: Asset): boolean {
+  return supportsKm(asset.type) && asset.usageEnabled;
+}
+
 /** True when the asset has at least one active schedule (date and/or km). */
 export function isScheduleTracked(asset: Asset): boolean {
-  return asset.scheduleByDate !== false || asset.usageEnabled;
+  return asset.scheduleByDate !== false || kmApplies(asset);
 }
 
 /** Schedule status from date + optional km. Location is separate. */
@@ -72,7 +81,7 @@ export function computeScheduleStatus(asset: Asset, now = new Date()): ServiceSt
 
   let usageStatus: ServiceStatus | null = null;
   if (
-    asset.usageEnabled &&
+    kmApplies(asset) &&
     asset.usageCurrent != null &&
     asset.usageNextDue != null &&
     asset.usageInterval != null &&
@@ -146,7 +155,7 @@ function dateMaintenanceLine(asset: Asset, t: Dictionary, lang: Lang, now: Date)
 
 function kmMaintenanceLine(asset: Asset, t: Dictionary, lang: Lang): MaintenanceLine | null {
   if (
-    !asset.usageEnabled ||
+    !kmApplies(asset) ||
     asset.usageCurrent == null ||
     asset.usageNextDue == null ||
     asset.usageInterval == null ||

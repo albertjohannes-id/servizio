@@ -153,7 +153,7 @@ export const BRANDS_BY_TYPE: Record<string, string[]> = {
 export const DEFAULT_INTERVALS: Record<string, { days: number; km?: number }> = {
   car: { days: 180, km: 5000 },
   motorcycle: { days: 90, km: 2000 },
-  bike: { days: 180, km: 500 },
+  bike: { days: 180 },
   ac: { days: 180 },
   water_heater: { days: 365 },
   other: { days: 180 },

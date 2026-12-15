@@ -13,6 +13,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.2.14',
+    date: '2026-12-15',
+    en: [
+      'A bike no longer uses kilometers. Logging a service is a one-off visit.',
+      'You can still set a date reminder. Cars and motorcycles keep kilometer tracking.',
+    ],
+    id: [
+      'Sepeda tidak lagi memakai kilometer. Mencatat servis berarti kunjungan sekali jalan.',
+      'Pengingat tanggal tetap bisa diatur. Mobil dan motor tetap memakai pelacakan kilometer.',
+    ],
+  },
+  {
     version: '1.2.13',
     date: '2026-12-15',
     en: [

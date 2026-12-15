@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useAssets } from '../data/AssetContext';
-import { DEFAULT_INTERVALS } from '../data/seed';
+import { supportsKm } from '../domain/status';
 import { formatInt, formatKm, parseNumber } from '../domain/format';
 import { dictionaries } from '../i18n/strings';
 import { NumberField } from '../components/NumberField';
@@ -21,7 +21,7 @@ export function LogKmScreen({ navigation, route }: Props) {
 
   const parsed = parseNumber(km);
   const previous = asset?.usageCurrent ?? null;
-  const kmCapable = asset != null && DEFAULT_INTERVALS[asset.type]?.km != null;
+  const kmCapable = asset != null && supportsKm(asset.type);
 
   const kmError = useMemo(() => {
     if (parsed == null) return null;

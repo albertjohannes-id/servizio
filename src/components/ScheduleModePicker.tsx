@@ -1,7 +1,7 @@
 import React from 'react';
 import { SelectField } from './SelectField';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { DEFAULT_INTERVALS } from '../data/seed';
+import { supportsKm } from '../domain/status';
 import { AssetType } from '../domain/types';
 import { Dictionary } from '../i18n/strings';
 import { FieldLabel } from './FieldLabel';
@@ -13,9 +13,9 @@ export function scheduleModeFromAsset(
   asset: { scheduleByDate?: boolean; usageEnabled: boolean },
   type: AssetType
 ): ScheduleMode {
-  const kmCapable = DEFAULT_INTERVALS[type]?.km != null;
+  const kmCapable = supportsKm(type);
   const byDate = asset.scheduleByDate !== false;
-  const byKm = asset.usageEnabled;
+  const byKm = kmCapable && asset.usageEnabled;
   if (!byDate && !byKm) return 'none';
   if (kmCapable && byDate && byKm) return 'both';
   if (byKm) return 'km';
@@ -52,7 +52,7 @@ export function ScheduleModePicker({
   onChange: (next: ScheduleMode) => void;
   t: Dictionary;
 }) {
-  const kmCapable = DEFAULT_INTERVALS[type]?.km != null;
+  const kmCapable = supportsKm(type);
   const options = MODES.filter((m) => !m.kmOnly || kmCapable);
 
   if (dropdown) return <SelectField label={t.scheduleMode} required value={value} onChange={onChange}

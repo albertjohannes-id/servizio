@@ -19,10 +19,10 @@ Servizio is a **personal Asset Command Center** (not a shop marketplace, not a s
   - Untracked assets: detail shows "No reminders" (no separate Add schedule button); set reminders via the header **Edit** pencil, or let the first **routine log service** set them up inline ("Set up reminders from this visit").
 - **Log service** — single manual form (no OCR):
   - Service date (required), **routine vs one-off** (`serviceKind`: `routine` | `one_time`).
-  - Routine: updates next due date and/or next km depending on asset setup; one-off does not change schedule.
+  - Routine: updates next due date and/or next km depending on asset setup; one-off does not change schedule. A bike logs a one-off only, with no km fields.
   - Next service date: date picker + quick chips **+1, +3, +6, +12, +18, +24** months from the service date (`+1bln`… in ID), two rows of three.
   - Optional notes, cost, **receipt** and **service tag** as a photo or a PDF (photos open full screen; PDFs open in a new tab), vendor.
-- **Log km** — separate screen from Log service; updates `usageCurrent` only (change history). Available for **km-capable kinds** (car / motorcycle / bike) even if schedule is still **Not yet** (does not force `usageEnabled`).
+- **Log km** — separate screen from Log service; updates `usageCurrent` only (change history). Available for **km-capable kinds** (car / motorcycle) even if schedule is still **Not yet** (does not force `usageEnabled`). Bikes have no km tracking; an old km schedule on a bike is ignored.
 - OTP email via **Resend** (`noreply@inovateks.id` in prod). Client shows **Resend code** with ~45s cooldown; codes expire in **10 minutes** (server-enforced).
   - Email format (Gmail detection, `sendResend` in `api/src/auth.ts`): subject `Your verification code is 123456`; the body repeats the code once, as the first line `Your verification code is 123456` (standard phrasing, plain text, no styled box or letter-spacing); a fallback line tells the user to copy the code and paste it into Servizio if no suggestion appears; the plain-text part mirrors the HTML. **Do not add a "Copy" button to the email**: email clients strip JavaScript, so it cannot copy to the clipboard.
   - Sender authentication for `inovateks.id` (checked 2026-11-18): DKIM `resend._domainkey` present; SPF on the Resend send subdomain `send.inovateks.id` (`include:amazonses.com`) and root SPF for Zoho; DMARC `_dmarc` is `v=DMARC1; p=none;` (monitoring only). Optional hardening later: add `rua=mailto:...` reporting and move to `p=quarantine` once reports look clean.

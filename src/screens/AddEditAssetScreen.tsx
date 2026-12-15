@@ -5,7 +5,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useAssets } from '../data/AssetContext';
 import { DEFAULT_INTERVALS, BRANDS_BY_TYPE, PURCHASE_AT_OPTIONS } from '../data/seed';
 import { parseNumber } from '../domain/format';
-import { addDaysIso, todayIso } from '../domain/status';
+import { addDaysIso, supportsKm, todayIso } from '../domain/status';
 import { AssetType, AssetLocation, ConditionStatus } from '../domain/types';
 import { Dictionary, dictionaries } from '../i18n/strings';
 import { DateField } from '../components/DateField';
@@ -92,7 +92,7 @@ export function AddEditAssetScreen({ navigation, route }: Props) {
     existing?.usageNextDue != null ? String(existing.usageNextDue) : ''
   );
 
-  const kmCapable = DEFAULT_INTERVALS[type]?.km != null;
+  const kmCapable = supportsKm(type);
   const { scheduleByDate, usageEnabled } = scheduleModeToFlags(scheduleMode, kmCapable);
 
   const brandOptions = useMemo(() => {
@@ -156,10 +156,10 @@ export function AddEditAssetScreen({ navigation, route }: Props) {
       setScheduleMode('none');
       setNextServiceAt(addDaysIso(todayIso(), d.days));
       if (d.km) setUsageInterval(String(d.km));
-    } else if (scheduleMode === 'both' && !DEFAULT_INTERVALS[next]?.km) {
+    } else if (scheduleMode === 'both' && !supportsKm(next)) {
       setScheduleMode('date');
-    } else if (scheduleMode === 'km' && !DEFAULT_INTERVALS[next]?.km) {
-      setScheduleMode('date');
+    } else if (scheduleMode === 'km' && !supportsKm(next)) {
+      setScheduleMode('none');
     }
   };
 

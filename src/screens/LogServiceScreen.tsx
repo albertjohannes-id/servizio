@@ -4,8 +4,8 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useAssets } from '../data/AssetContext';
 import { pickImage, pickPdf } from '../data/pickImage';
 import { DEFAULT_INTERVALS } from '../data/seed';
-import { addDaysIso, isScheduleTracked, todayIso } from '../domain/status';
-import { ServiceLogKind } from '../domain/types';
+import { addDaysIso, isScheduleTracked, supportsKm, todayIso } from '../domain/status';
+import { AssetType, ServiceLogKind } from '../domain/types';
 import { dictionaries } from '../i18n/strings';
 import { formatInt, parseNumber } from '../domain/format';
 import { DateField } from '../components/DateField';
@@ -27,8 +27,8 @@ import { colors, spacing } from '../theme';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'LogService'>;
 
-function suggestedModeForType(type: keyof typeof DEFAULT_INTERVALS): ScheduleMode {
-  return DEFAULT_INTERVALS[type]?.km != null ? 'both' : 'date';
+function suggestedModeForType(type: AssetType): ScheduleMode {
+  return supportsKm(type) ? 'both' : 'date';
 }
 
 export function LogServiceScreen({ navigation, route }: Props) {
@@ -37,7 +37,8 @@ export function LogServiceScreen({ navigation, route }: Props) {
   const asset = state.assets.find((a) => a.id === route.params.assetId);
 
   const [servicedAt, setServicedAt] = useState(todayIso());
-  const [serviceKind, setServiceKind] = useState<ServiceLogKind>('routine');
+  const oneOffOnly = asset?.type === 'bike';
+  const [serviceKind, setServiceKind] = useState<ServiceLogKind>(oneOffOnly ? 'one_time' : 'routine');
   const [notes, setNotes] = useState('');
   const [cost, setCost] = useState('');
   const [receiptUri, setReceiptUri] = useState<string | null>(null);
@@ -48,7 +49,7 @@ export function LogServiceScreen({ navigation, route }: Props) {
   const [newVendor, setNewVendor] = useState('');
 
   const untracked = asset != null && !isScheduleTracked(asset);
-  const kmCapable = asset != null && DEFAULT_INTERVALS[asset.type]?.km != null;
+  const kmCapable = asset != null && supportsKm(asset.type);
   const typeDefault = asset ? DEFAULT_INTERVALS[asset.type] : DEFAULT_INTERVALS.other;
 
   const [setupMode, setSetupMode] = useState<ScheduleMode>(() =>
@@ -180,7 +181,7 @@ export function LogServiceScreen({ navigation, route }: Props) {
 
       <DateField label={t.serviceDate} value={servicedAt} onChange={setServicedAt} required />
 
-      <ServiceKindPicker value={serviceKind} onChange={setServiceKind} t={t} />
+      {oneOffOnly ? null : <ServiceKindPicker value={serviceKind} onChange={setServiceKind} t={t} />}
 
       {showSetupPicker ? (
         <View style={styles.setupBlock}>

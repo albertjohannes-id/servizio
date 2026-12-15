@@ -16,8 +16,7 @@ import { useAssets } from '../data/AssetContext';
 import { pickImage, pickPdf } from '../data/pickImage';
 import { brandModelLine, formatInt, formatKm, yearLine } from '../domain/format';
 import { AssetGlyph } from '../components/AssetGlyph';
-import { DEFAULT_INTERVALS } from '../data/seed';
-import { formatDate, formatDateTime, isScheduleTracked, maintenanceSummary, resolveServiceStatus } from '../domain/status';
+import { formatDate, formatDateTime, isScheduleTracked, maintenanceSummary, resolveServiceStatus, supportsKm } from '../domain/status';
 import { AssetChange, ChangeField } from '../domain/types';
 import { Dictionary, dictionaries } from '../i18n/strings';
 import { PrimaryButton } from '../components/PrimaryButton';
@@ -183,7 +182,7 @@ export function AssetDetailScreen({ navigation, route }: Props) {
           <Text style={styles.title}>{asset.name}</Text>
           {brandModelLine(asset) ? <Text style={styles.spec}>{brandModelLine(asset)}</Text> : null}
           {yearLine(asset) ? <Text style={styles.spec}>{yearLine(asset)}</Text> : null}
-          {asset.usageCurrent != null ? (
+          {supportsKm(asset.type) && asset.usageCurrent != null ? (
             <View style={styles.kmRow} accessibilityLabel={`${t.currentKm} ${formatKm(asset.usageCurrent, state.language)}`}>
               <Image fadeDuration={0}
                 source={require('../../assets/icons/odometer.png')}
@@ -440,7 +439,7 @@ export function AssetDetailScreen({ navigation, route }: Props) {
     </ScrollView>
     {!asset.archived && <View style={[styles.bottomBar, { paddingBottom: Math.max(16, insets.bottom) }]}>
       <View style={styles.primaryAction}><PrimaryButton label={t.logServiceNow} onPress={() => navigation.navigate('LogService', { assetId: asset.id })} /></View>
-      {DEFAULT_INTERVALS[asset.type]?.km != null && <View style={styles.secondaryAction}><PrimaryButton label={t.logKm} variant="ghost" onPress={() => navigation.navigate('LogKm', { assetId: asset.id })} /></View>}
+      {supportsKm(asset.type) && <View style={styles.secondaryAction}><PrimaryButton label={t.logKm} variant="ghost" onPress={() => navigation.navigate('LogKm', { assetId: asset.id })} /></View>}
     </View>}
     </View>
   );

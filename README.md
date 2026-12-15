@@ -42,7 +42,7 @@ Without Resend, local OTP is returned as `devOtp` in the JSON (`ALLOW_OTP_IN_RES
 - **Installable on the web** (https://servizio.ai.id): home-screen icon, offline app shell, and an install prompt. Chrome and Android get the browser install dialog. iPhone and iPad get step-by-step Safari instructions (Share, then Add to Home Screen). Account also has Install app.
 - The three status chips above the tiles (Overdue, Due soon, On track) are **filters**: all on by default, so every asset shows, including ones with no schedule. Tap one to show only that group, tap more to add, "Show all" to reset.
 - **Log service** — single manual form: service date, **routine vs one-off** (one-off does not change schedule), next due date with **+1, +3, +6, +12, +18, +24** month shortcuts, optional next km, notes, cost, receipt + service tag as a photo or PDF, vendor.
-- **Log km** — separate odometer update for car / motorcycle / bike (works even before km reminders are enabled).
+- **Log km** — separate odometer update for car / motorcycle (works even before km reminders are enabled). Bikes log a one-off service only.
 - OTP: Resend from `noreply@inovateks.id`; **Resend code** in-app with cooldown; 10-minute expiry. The email follows Gmail's verification-code format (code in the subject and on the first line, plain digits, copy/paste fallback line). SPF, DKIM and DMARC are set for `inovateks.id`.
 - Searchable vendors; service history and change history (field + from + to); tap photos in history for full-screen view; attach / change / remove receipt and service-tag on the history sheet.
 - Required fields marked with `*` on submit forms.
@@ -82,7 +82,7 @@ See [docs/hosting.md](docs/hosting.md). Notifications are native-only; web uses 
 
 ## Versions and releases
 
-Semver, tagged in git as `vX.Y.Z` (`v1.0.0` first release, `v1.1.0` cloud sync and photos, `v1.2.0` auto-restore and What's new, `v1.2.7` installable web app, `v1.2.9` top bar and floating tabs, `v1.2.10` PDF receipts and service tags, `v1.2.11` three home filters and alphabetical brands, `v1.2.12` shape and color for every asset picture, `v1.2.13` photo-style shape variants). To ship a version: add a top entry to `src/data/changelog.ts` (plain EN + ID bullets), bump `package.json` and `app.json`, run `npm run release:check`, commit, then `git tag -a vX.Y.Z -m "Servizio vX.Y.Z"` and `git push origin main --follow-tags`. Details in [AGENTS.md](AGENTS.md).
+Semver, tagged in git as `vX.Y.Z` (`v1.0.0` first release, `v1.1.0` cloud sync and photos, `v1.2.0` auto-restore and What's new, `v1.2.7` installable web app, `v1.2.9` top bar and floating tabs, `v1.2.10` PDF receipts and service tags, `v1.2.11` three home filters and alphabetical brands, `v1.2.12` shape and color for every asset picture, `v1.2.13` photo-style shape variants, `v1.2.14` bikes log a one-off service with no kilometers). To ship a version: add a top entry to `src/data/changelog.ts` (plain EN + ID bullets), bump `package.json` and `app.json`, run `npm run release:check`, commit, then `git tag -a vX.Y.Z -m "Servizio vX.Y.Z"` and `git push origin main --follow-tags`. Details in [AGENTS.md](AGENTS.md).
 
 ## License
 

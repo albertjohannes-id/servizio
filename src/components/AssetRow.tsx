@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AssetGlyph } from './AssetGlyph';
 import { Asset } from '../domain/types';
 import { brandModelLine, formatKm, yearLine } from '../domain/format';
-import { maintenanceTileDisplay } from '../domain/status';
+import { maintenanceTileDisplay, supportsKm } from '../domain/status';
 import { Dictionary, Lang } from '../i18n/strings';
 import { colors, spacing } from '../theme';
 
@@ -22,7 +22,9 @@ export function AssetRow({
   const spec = brandModelLine(asset);
   const years = yearLine(asset);
   const km =
-    asset.usageEnabled && asset.usageCurrent != null ? ` · ${formatKm(asset.usageCurrent, lang)}` : '';
+    supportsKm(asset.type) && asset.usageEnabled && asset.usageCurrent != null
+      ? ` · ${formatKm(asset.usageCurrent, lang)}`
+      : '';
 
   return (
     <Pressable

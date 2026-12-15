@@ -292,3 +292,4 @@ Do **not** put photos in D1 (≈1 MB statement limit). Do **not** use Zoho Mail 
 | 2026-12-15 | v1.2.11: Home filters are Overdue, Due soon, and On track, all on by default. Bike brands and vendor Bintang Buana Berjaya added; brand, dealer, and vendor lists are alphabetical. Install app sits in Appearance. No API change |
 | 2026-12-15 | v1.2.12: add/edit can change shape and color for every asset kind (including central and window AC). The original photo stays until a shape or color is chosen. No API change |
 | 2026-12-15 | v1.2.13: body variants are studio photos in the same style as the original assets. A paint color tints that photo. No API change |
+| 2026-12-15 | v1.2.14: bikes have no km tracking and log a one-off service only. A date reminder can still be set. No API change |

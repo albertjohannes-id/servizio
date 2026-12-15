@@ -55,3 +55,22 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   count INTEGER NOT NULL DEFAULT 0,
   window_start TEXT NOT NULL
 );
+
+-- Every outbound email. kind is verification, service_overdue, or a later type.
+-- day is the Jakarta calendar day for a reminder, so the morning job sends once.
+CREATE TABLE IF NOT EXISTS email_logs (
+  id TEXT PRIMARY KEY,
+  user_id TEXT,
+  to_email TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  subject TEXT NOT NULL,
+  status TEXT NOT NULL,
+  provider_id TEXT,
+  error TEXT,
+  day TEXT,
+  detail_json TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_email_logs_user_kind_day ON email_logs(user_id, kind, day);
+CREATE INDEX IF NOT EXISTS idx_email_logs_created ON email_logs(created_at);

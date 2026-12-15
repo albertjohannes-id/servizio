@@ -16,7 +16,7 @@ import { useAssets } from '../data/AssetContext';
 import { pickImage, pickPdf } from '../data/pickImage';
 import { brandModelLine, formatInt, formatKm, yearLine } from '../domain/format';
 import { AssetGlyph } from '../components/AssetGlyph';
-import { formatDate, formatDateTime, isScheduleTracked, maintenanceSummary, resolveServiceStatus, supportsKm } from '../domain/status';
+import { formatDate, formatDateTime, isScheduleTracked, maintenanceSummary, resolveServiceStatus, supportsKm, supportsServiceTag } from '../domain/status';
 import { AssetChange, ChangeField } from '../domain/types';
 import { Dictionary, dictionaries } from '../i18n/strings';
 import { PrimaryButton } from '../components/PrimaryButton';
@@ -358,7 +358,7 @@ export function AssetDetailScreen({ navigation, route }: Props) {
                     onClear={() => updateLogPhotos(openLog.id, { receiptUri: null })}
                   />
                 ) : null}
-                {canEditPhotos || openLog.serviceTagUri ? (
+                {!!openLog.serviceTagUri || (supportsServiceTag(asset.type) && canEditPhotos) ? (
                   <MediaField
                     title={t.serviceTag}
                     hint={t.serviceTagHint}

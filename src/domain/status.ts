@@ -53,9 +53,18 @@ export function addMonthsIso(isoDate: string, months: number): string {
   return todayIso(new Date(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate()));
 }
 
+function isCarOrMotorcycle(type: Asset['type']): boolean {
+  return type === 'car' || type === 'motorcycle';
+}
+
 /** Cars and motorcycles track distance. A bike does not. */
 export function supportsKm(type: Asset['type']): boolean {
-  return type === 'car' || type === 'motorcycle';
+  return isCarOrMotorcycle(type);
+}
+
+/** Workshop service tags are used on cars and motorcycles. */
+export function supportsServiceTag(type: Asset['type']): boolean {
+  return isCarOrMotorcycle(type);
 }
 
 function kmApplies(asset: Asset): boolean {

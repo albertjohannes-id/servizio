@@ -1,9 +1,12 @@
+import { deliverEmail, verificationMessage } from './email';
 import { Env, error, isEmail, nid, nowIso, otpCode, sha256Hex } from './util';
 
 const OTP_TTL_MS = 10 * 60 * 1000;
 const OTP_MAX_ATTEMPTS = 5;
 const RATE_WINDOW_MS = 60 * 60 * 1000;
-const RATE_MAX = 8;
+const OTP_EMAIL_MAX = 8;
+const OTP_IP_MAX = 20;
+const OTP_VERIFY_IP_MAX = 30;
 
 type UserRow = {
   id: string;
@@ -21,7 +24,11 @@ export async function getUserById(db: D1Database, id: string): Promise<UserRow |
   return db.prepare('SELECT * FROM users WHERE id = ?').bind(id).first<UserRow>();
 }
 
-async function bumpRateLimit(db: D1Database, key: string): Promise<boolean> {
+function clientIp(req: Request): string {
+  return req.headers.get('cf-connecting-ip') || 'unknown';
+}
+
+async function bumpRateLimit(db: D1Database, key: string, max: number): Promise<boolean> {
   const now = Date.now();
   const row = await db
     .prepare('SELECT count, window_start FROM rate_limits WHERE key = ?')
@@ -42,7 +49,7 @@ async function bumpRateLimit(db: D1Database, key: string): Promise<boolean> {
       .run();
     return true;
   }
-  if (row.count >= RATE_MAX) return false;
+  if (row.count >= max) return false;
   await db
     .prepare('UPDATE rate_limits SET count = count + 1 WHERE key = ?')
     .bind(key)
@@ -157,7 +164,7 @@ export async function handleRegister(req: Request, env: Env): Promise<Response> 
     `INSERT INTO sync_state (user_id, blob_json, revision, updated_at, updated_by_device_id)
      VALUES (?, ?, 0, ?, ?)`
   )
-    .bind(userId, JSON.stringify({ assets: [], logs: [], vendors: [], changes: [], events: [], language: 'en', homeColumns: 2 }), ts, deviceId)
+    .bind(userId, JSON.stringify({ assets: [], logs: [], vendors: [], changes: [], events: [], language: 'en', homeColumns: 2, notifyOverdueEmail: true }), ts, deviceId)
     .run();
 
   return Response.json({
@@ -167,57 +174,17 @@ export async function handleRegister(req: Request, env: Env): Promise<Response> 
   });
 }
 
-async function sendResend(env: Env, email: string, code: string): Promise<boolean> {
-  if (!env.RESEND_API_KEY) return false;
-  const from = env.RESEND_FROM || 'Servizio <onboarding@resend.dev>';
-  // Gmail-friendly format: the code appears once in the body as a plain sentence on its own line,
-  // near the top, with standard phrasing. The subject also carries the code.
-  const text = [
-    `Your verification code is ${code}`,
-    '',
-    'Enter this code in Servizio to continue. It expires in 10 minutes.',
-    'If your email app does not suggest the code, copy it from this email and paste it into the code field in Servizio.',
-    '',
-    'Do not share this code with anyone. If you did not request it, you can ignore this email.',
-    '',
-    'Servizio by Inovateks',
-  ].join('\n');
-  const html = `<!DOCTYPE html>
-<html>
-<body style="margin:0;padding:24px;background:#F3F1EC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#1C1A17;">
-  <div style="max-width:440px;margin:0 auto;padding:28px;background:#ffffff;border:1px solid #E4DFD6;border-radius:12px;">
-    <p style="margin:0 0 16px;font-size:16px;line-height:24px;">Your verification code is ${code}</p>
-    <p style="margin:0 0 12px;font-size:15px;line-height:22px;color:#4A4640;">Enter this code in Servizio to continue. It expires in 10 minutes.</p>
-    <p style="margin:0 0 20px;font-size:15px;line-height:22px;color:#4A4640;">If your email app does not suggest the code, copy it from this email and paste it into the code field in Servizio.</p>
-    <p style="margin:0 0 12px;font-size:13px;line-height:18px;color:#8A847C;">Do not share this code with anyone. If you did not request it, you can ignore this email.</p>
-    <p style="margin:0;font-size:13px;line-height:18px;color:#8A847C;">Servizio by Inovateks</p>
-  </div>
-</body>
-</html>`;
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      authorization: `Bearer ${env.RESEND_API_KEY}`,
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify({
-      from,
-      to: [email],
-      subject: `Your verification code is ${code}`,
-      text,
-      html,
-    }),
-  });
-  return res.ok;
-}
-
 export async function handleRequestOtp(req: Request, env: Env): Promise<Response> {
   const body = (await req.json()) as { email?: string; deviceId?: string };
   const email = (body.email ?? '').trim().toLowerCase();
   if (!isEmail(email)) return error('invalid_email');
 
-  const allowed = await bumpRateLimit(env.DB, `otp:${email}`);
-  if (!allowed) return error('rate_limited', 429);
+  const emailAllowed = await bumpRateLimit(env.DB, `otp:email:${email}`, OTP_EMAIL_MAX);
+  const ipAllowed = await bumpRateLimit(env.DB, `otp:ip:${clientIp(req)}`, OTP_IP_MAX);
+  if (!emailAllowed || !ipAllowed) {
+    console.log(JSON.stringify({ event: 'otp_rate_limited', emailAllowed, ipAllowed }));
+    return error('rate_limited', 429);
+  }
 
   const code = otpCode();
   const codeHash = await sha256Hex(code);
@@ -229,7 +196,18 @@ export async function handleRequestOtp(req: Request, env: Env): Promise<Response
     .bind(nid('otp'), email, codeHash, expiresAt, nowIso())
     .run();
 
-  const sent = await sendResend(env, email, code);
+  const user = await getUserByEmail(env.DB, email);
+  const message = verificationMessage(code);
+  const delivery = await deliverEmail(env, {
+    kind: 'verification',
+    to: email,
+    userId: user?.id ?? null,
+    subject: message.subject,
+    text: message.text,
+    html: message.html,
+    detail: { expiresAt },
+  });
+  const sent = delivery.ok;
   const payload: Record<string, unknown> = {
     ok: true,
     sent,
@@ -252,6 +230,12 @@ export async function handleVerifyOtp(req: Request, env: Env): Promise<Response>
   if (!isEmail(email)) return error('invalid_email');
   if (!/^\d{6}$/.test(code)) return error('invalid_code');
   if (!deviceId) return error('device_id_required');
+
+  const verifyAllowed = await bumpRateLimit(env.DB, `otp-verify:ip:${clientIp(req)}`, OTP_VERIFY_IP_MAX);
+  if (!verifyAllowed) {
+    console.log(JSON.stringify({ event: 'otp_verify_rate_limited' }));
+    return error('rate_limited', 429);
+  }
 
   const challenge = await env.DB.prepare(
     `SELECT id, code_hash, expires_at, used_at, attempt_count FROM otp_challenges
@@ -306,6 +290,7 @@ export async function handleVerifyOtp(req: Request, env: Env): Promise<Response>
           events: [],
           language: 'en',
           homeColumns: 2,
+          notifyOverdueEmail: true,
         }),
         ts,
         deviceId

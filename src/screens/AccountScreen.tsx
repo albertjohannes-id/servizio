@@ -75,6 +75,7 @@ export function AccountScreen({ navigation }: Props) {
     importState,
     setLanguage,
     setHomeColumns,
+    setNotifyOverdueEmail,
     syncStatus,
     syncMeta,
     lastSyncError,
@@ -455,6 +456,24 @@ export function AccountScreen({ navigation }: Props) {
         ) : null}
       </View>
 
+      <Text style={styles.sectionLabel}>{t.notifications}</Text>
+      <View style={styles.group}>
+        <Pressable
+          onPress={() => setNotifyOverdueEmail(state.notifyOverdueEmail === false)}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: state.notifyOverdueEmail !== false }}
+          style={({ pressed }) => [styles.menuRow, pressed && styles.menuPressed]}
+        >
+          <View style={styles.menuText}>
+            <Text style={styles.menuTitle}>{t.notifyOverdueEmail}</Text>
+            <Text style={styles.menuSub}>{t.notifyOverdueEmailHint}</Text>
+          </View>
+          <Text style={styles.notifyState}>
+            {state.notifyOverdueEmail === false ? t.notifyOff : t.notifyOn}
+          </Text>
+        </Pressable>
+      </View>
+
       <Text style={styles.sectionLabel}>{t.securitySection}</Text>
       <View style={styles.group}>
         <MenuRow title={t.lockApp} subtitle={t.lockAppHint} onPress={() => void lock()} danger />
@@ -558,6 +577,7 @@ const styles = StyleSheet.create({
   menuSub: { marginTop: 3, fontSize: 13, color: colors.muted, lineHeight: 18 },
   menuDanger: { color: colors.danger },
   chevron: { fontSize: 22, color: colors.muted, lineHeight: 24 },
+  notifyState: { fontSize: 14, fontWeight: '600', color: colors.text },
   divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.line, marginLeft: spacing.md },
   message: { marginTop: spacing.sm, fontSize: 13, color: colors.ok },
   gridChoices: {

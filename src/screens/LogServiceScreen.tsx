@@ -4,7 +4,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useAssets } from '../data/AssetContext';
 import { pickImage, pickPdf } from '../data/pickImage';
 import { DEFAULT_INTERVALS } from '../data/seed';
-import { addDaysIso, isScheduleTracked, supportsKm, todayIso } from '../domain/status';
+import { addDaysIso, isScheduleTracked, supportsKm, supportsServiceTag, todayIso } from '../domain/status';
 import { AssetType, ServiceLogKind } from '../domain/types';
 import { dictionaries } from '../i18n/strings';
 import { formatInt, parseNumber } from '../domain/format';
@@ -274,6 +274,7 @@ export function LogServiceScreen({ navigation, route }: Props) {
         }}
       />
 
+      {supportsServiceTag(asset.type) ? (
       <MediaField
         title={t.serviceTag}
         hint={t.serviceTagHint}
@@ -308,6 +309,7 @@ export function LogServiceScreen({ navigation, route }: Props) {
           setServiceTagContentType(null);
         }}
       />
+      ) : null}
 
       <VendorPicker
         vendors={state.vendors}

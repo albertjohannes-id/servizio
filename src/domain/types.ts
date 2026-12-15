@@ -109,6 +109,8 @@ export interface AppState {
   events: AppEvent[];
   language: 'en' | 'id';
   homeColumns: 2 | 3;
+  /** Morning email when a service is overdue. Missing or true means on. */
+  notifyOverdueEmail?: boolean;
 }
 
 export const DUE_SOON_DAYS = 14;

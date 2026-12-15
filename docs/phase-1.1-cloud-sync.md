@@ -293,3 +293,4 @@ Do **not** put photos in D1 (≈1 MB statement limit). Do **not** use Zoho Mail 
 | 2026-12-15 | v1.2.12: add/edit can change shape and color for every asset kind (including central and window AC). The original photo stays until a shape or color is chosen. No API change |
 | 2026-12-15 | v1.2.13: body variants are studio photos in the same style as the original assets. A paint color tints that photo. No API change |
 | 2026-12-15 | v1.2.14: bikes have no km tracking and log a one-off service only. A date reminder can still be set. No API change |
+| 2026-12-15 | v1.2.15: service tag only on a car or motorcycle. D1 `email_logs` records every email. Cron `0 0 * * *` (07:00 Asia/Jakarta) sends one Service overdue email per verified account. Account can turn that email off. Apply `api/schema.sql` on D1 before the cron runs |

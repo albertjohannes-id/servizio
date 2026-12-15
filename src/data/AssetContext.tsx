@@ -57,6 +57,7 @@ interface AssetContextValue {
   setCondition: (id: string, condition: ConditionStatus) => void;
   setLocation: (id: string, location: AssetLocation) => void;
   setHomeColumns: (columns: 2 | 3) => void;
+  setNotifyOverdueEmail: (on: boolean) => void;
   updateUsage: (id: string, usageCurrent: number) => void;
   logService: (input: {
     assetId: string;
@@ -302,6 +303,7 @@ export function AssetProvider({ children }: { children: React.ReactNode }) {
       events: [],
       language: 'en' as const,
       homeColumns: 2 as const,
+      notifyOverdueEmail: true,
     };
 
     return {
@@ -317,6 +319,7 @@ export function AssetProvider({ children }: { children: React.ReactNode }) {
       applyRemoteState,
       setLanguage: (language) => mutate((prev) => ({ ...prev, language })),
       setHomeColumns: (homeColumns) => mutate((prev) => ({ ...prev, homeColumns })),
+      setNotifyOverdueEmail: (notifyOverdueEmail) => mutate((prev) => ({ ...prev, notifyOverdueEmail })),
       upsertAsset: (input) => {
         const now = todayIso();
         let id = input.id;

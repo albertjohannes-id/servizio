@@ -22,6 +22,7 @@ export function blankState(language: AppState['language'] = 'en'): AppState {
     changes: [],
     language,
     homeColumns: 2,
+    notifyOverdueEmail: true,
   };
 }
 
@@ -80,6 +81,7 @@ export async function loadState(): Promise<AppState> {
       changes: parsed.changes ?? [],
       vendors: mergeSeedVendors(parsed.vendors.length ? parsed.vendors : [...SEED_VENDORS]),
       homeColumns: parsed.homeColumns === 3 ? 3 : 2,
+      notifyOverdueEmail: parsed.notifyOverdueEmail === false ? false : true,
     };
   } catch {
     return blankState();

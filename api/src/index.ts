@@ -6,6 +6,7 @@ import {
   handleVerifyOtp,
 } from './auth';
 import { handleGetMedia, handlePutMedia } from './media';
+import { sendOverdueReminders } from './reminders';
 import { handleGetSync, handlePutSync } from './sync';
 import { Env, corsHeaders, error } from './util';
 
@@ -57,5 +58,9 @@ export default {
       for (const [k, v] of Object.entries(cors)) headers.set(k, String(v));
       return new Response(res.body, { status: res.status, headers });
     }
+  },
+
+  async scheduled(_controller, env, ctx): Promise<void> {
+    ctx.waitUntil(sendOverdueReminders(env));
   },
 } satisfies ExportedHandler<Env>;

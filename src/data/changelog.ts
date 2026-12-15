@@ -13,6 +13,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.2.15',
+    date: '2026-12-15',
+    en: [
+      'A service tag is only for a car or a motorcycle.',
+      'Each morning, Servizio can email you when a service is overdue. Turn it off under Notifications in Account.',
+    ],
+    id: [
+      'Stiker servis hanya untuk mobil atau motor.',
+      'Tiap pagi, Servizio bisa mengirim email saat servis terlambat. Matikan di Notifikasi pada Akun.',
+    ],
+  },
+  {
     version: '1.2.14',
     date: '2026-12-15',
     en: [

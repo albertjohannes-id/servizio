@@ -13,7 +13,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useAuth } from '../data/AuthContext';
 import { useAssets } from '../data/AssetContext';
 import { syncAssetReminders } from '../data/notifications';
-import { HOME_BUCKETS, HomeBucket, homeBucket, sortAssetsForHome } from '../domain/status';
+import { HOME_FILTERS, HomeFilter, homeBucket, sortAssetsForHome } from '../domain/status';
 import { dictionaries } from '../i18n/strings';
 import { AppTabBar, tabBarClearance } from '../components/AppTabBar';
 import { AppTopBar } from '../components/AppTopBar';
@@ -36,26 +36,32 @@ export function HomeScreen({ navigation }: Props) {
   const assets = useMemo(() => sortAssetsForHome(state.assets), [state.assets]);
   const [gridWidth, setGridWidth] = useState(0);
   const [whatsNewOpen, setWhatsNewOpen] = useState(false);
-  const [activeBuckets, setActiveBuckets] = useState<HomeBucket[]>([...HOME_BUCKETS]);
+  const [activeBuckets, setActiveBuckets] = useState<HomeFilter[]>([...HOME_FILTERS]);
   const columns = state.homeColumns === 3 ? 3 : 2;
-  const filtering = activeBuckets.length < HOME_BUCKETS.length;
+  const filtering = activeBuckets.length < HOME_FILTERS.length;
   const visibleAssets = useMemo(
-    () => (filtering ? assets.filter((a) => activeBuckets.includes(homeBucket(a))) : assets),
+    () =>
+      filtering
+        ? assets.filter((a) => {
+            const bucket = homeBucket(a);
+            return bucket !== 'no_schedule' && activeBuckets.includes(bucket);
+          })
+        : assets,
     [assets, activeBuckets, filtering]
   );
 
-  /** All selected by default. Tap one while all are on to show only it; tap more to add; none left = all again. */
-  const toggleBucket = (bucket: HomeBucket) => {
+  /** All three on by default. Tap one while all are on to show only it; tap more to add; none left = all again. */
+  const toggleBucket = (bucket: HomeFilter) => {
     setActiveBuckets((prev) => {
-      if (prev.length === HOME_BUCKETS.length) return [bucket];
+      if (prev.length === HOME_FILTERS.length) return [bucket];
       if (prev.includes(bucket)) {
         const next = prev.filter((b) => b !== bucket);
-        return next.length ? next : [...HOME_BUCKETS];
+        return next.length ? next : [...HOME_FILTERS];
       }
       return [...prev, bucket];
     });
   };
-  const showAllBuckets = () => setActiveBuckets([...HOME_BUCKETS]);
+  const showAllBuckets = () => setActiveBuckets([...HOME_FILTERS]);
 
   useEffect(() => {
     let cancelled = false;
@@ -145,16 +151,13 @@ export function HomeScreen({ navigation }: Props) {
                     ['overdue', colors.tileOverdue, t.sectionOverdue],
                     ['due_soon', colors.tileDueSoon, t.sectionDueSoon],
                     ['on_track', colors.tileOnTrack, t.sectionOnTrack],
-                    ['no_schedule', colors.tileUntracked, t.sectionNoSchedule],
                   ] as const
                 ).map(([bucket, color, label]) => (
                   <LegendFilter
                     key={bucket}
                     color={color}
                     label={label}
-                    outlined={bucket === 'no_schedule'}
                     selected={activeBuckets.includes(bucket)}
-                    filtering={filtering}
                     onPress={() => toggleBucket(bucket)}
                   />
                 ))}
@@ -215,21 +218,14 @@ export function HomeScreen({ navigation }: Props) {
 function LegendFilter({
   color,
   label,
-  outlined,
   selected,
-  filtering,
   onPress,
 }: {
   color: string;
   label: string;
-  outlined?: boolean;
   selected: boolean;
-  filtering: boolean;
   onPress: () => void;
 }) {
-  // Default (nothing filtered): all four look normal. While filtering: chosen ones are boxed, the rest fade.
-  const boxed = filtering && selected;
-  const faded = filtering && !selected;
   return (
     <Pressable
       role="checkbox"
@@ -237,16 +233,13 @@ function LegendFilter({
       aria-checked={selected}
       onPress={onPress}
       hitSlop={4}
-      style={[styles.legendItem, boxed && styles.legendItemOn, faded && styles.legendItemOff]}
+      style={[
+        styles.legendItem,
+        selected ? { backgroundColor: color, borderColor: colors.text } : styles.legendItemOff,
+      ]}
     >
-      <View
-        style={[
-          styles.legendSwatch,
-          { backgroundColor: color },
-          outlined && styles.legendSwatchOutlined,
-        ]}
-      />
-      <Text style={[styles.legendLabel, boxed && styles.legendLabelOn]} numberOfLines={1}>
+      <View style={[styles.legendSwatch, { backgroundColor: selected ? colors.text : color }]} />
+      <Text style={[styles.legendLabel, selected && styles.legendLabelOn]} numberOfLines={1}>
         {label}
       </Text>
     </Pressable>
@@ -275,22 +268,24 @@ const styles = StyleSheet.create({
   syncBannerText: { fontSize: 14, fontWeight: '500', color: colors.text },
   syncBannerSub: { marginTop: 4, fontSize: 12, color: colors.muted, lineHeight: 18 },
   scroll: { flex: 1 },
-  legend: { flexDirection: 'row', gap: 4, marginBottom: spacing.sm },
+  legend: { flexDirection: 'row', gap: 8, marginBottom: spacing.md },
   legendItem: {
     flex: 1,
     minWidth: 0,
+    minHeight: 40,
+    flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    paddingVertical: 6,
-    borderRadius: 8,
+    justifyContent: 'center',
+    gap: 6,
+    paddingHorizontal: 8,
+    borderRadius: 10,
     borderWidth: 1,
-    borderColor: 'transparent',
+    borderColor: colors.line,
+    backgroundColor: colors.surface,
   },
-  legendItemOn: { borderColor: colors.text, backgroundColor: colors.surface },
-  legendItemOff: { opacity: 0.4 },
-  legendSwatch: { width: 12, height: 12, borderRadius: 3 },
-  legendSwatchOutlined: { borderWidth: 1, borderColor: colors.line },
-  legendLabel: { fontSize: 10, color: colors.muted, textAlign: 'center' },
+  legendItemOff: { opacity: 0.55 },
+  legendSwatch: { width: 8, height: 8, borderRadius: 4 },
+  legendLabel: { fontSize: 13, fontWeight: '500', color: colors.muted },
   legendLabelOn: { color: colors.text, fontWeight: '600' },
   showAll: { alignSelf: 'flex-end', marginBottom: spacing.sm },
   showAllText: { fontSize: 12, color: colors.muted, textDecorationLine: 'underline' },

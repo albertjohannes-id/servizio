@@ -13,6 +13,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.2.11',
+    date: '2026-12-15',
+    en: [
+      'Home filters are Overdue, Due soon, and On track, and all three start selected.',
+      'Bike brands now include Camp, Cervelo, Colnago, Dahon, Element, Fnhon, and Liv. Shops include Bintang Buana Berjaya. Brands, dealers, and shops are listed from A to Z.',
+      'Install app is in Appearance, with the home layout.',
+    ],
+    id: [
+      'Filter beranda kini Terlambat, Segera, dan Aman, dan ketiganya mulai dalam keadaan dipilih.',
+      'Merek sepeda kini mencakup Camp, Cervelo, Colnago, Dahon, Element, Fnhon, dan Liv. Bengkel mencakup Bintang Buana Berjaya. Merek, dealer, dan bengkel diurutkan dari A ke Z.',
+      'Pasang aplikasi ada di Tampilan, bersama pengaturan tata letak beranda.',
+    ],
+  },
+  {
     version: '1.2.10',
     date: '2026-12-15',
     en: [

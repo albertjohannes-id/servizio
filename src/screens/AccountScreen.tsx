@@ -427,36 +427,38 @@ export function AccountScreen({ navigation }: Props) {
       {message ? <Text style={styles.message}>{message}</Text> : null}
 
       <Text style={styles.sectionLabel}>{t.appearance}</Text>
-      <View style={styles.langRow}>
-        {([2, 3] as const).map((columns) => (
-          <Pressable
-            key={columns}
-            onPress={() => setHomeColumns(columns)}
-            style={[styles.langChip, state.homeColumns === columns && styles.langChipOn]}
-          >
-            <Text
-              style={[styles.langChipText, state.homeColumns === columns && styles.langChipTextOn]}
+      <View style={styles.group}>
+        <View style={styles.gridChoices}>
+          {([2, 3] as const).map((columns) => (
+            <Pressable
+              key={columns}
+              onPress={() => setHomeColumns(columns)}
+              style={[styles.langChip, state.homeColumns === columns && styles.langChipOn]}
             >
-              {columns === 2 ? t.gridTwo : t.gridThree}
-            </Text>
-          </Pressable>
-        ))}
+              <Text
+                style={[styles.langChipText, state.homeColumns === columns && styles.langChipTextOn]}
+              >
+                {columns === 2 ? t.gridTwo : t.gridThree}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+        {showInstall ? (
+          <>
+            <View style={styles.divider} />
+            <MenuRow
+              title={t.installAccount}
+              subtitle={t.installAccountHint}
+              onPress={() => setInstallOpen(true)}
+            />
+          </>
+        ) : null}
       </View>
 
       <Text style={styles.sectionLabel}>{t.securitySection}</Text>
       <View style={styles.group}>
         <MenuRow title={t.lockApp} subtitle={t.lockAppHint} onPress={() => void lock()} danger />
       </View>
-
-      {showInstall ? (
-        <View style={[styles.group, styles.aboutGroup]}>
-          <MenuRow
-            title={t.installAccount}
-            subtitle={t.installAccountHint}
-            onPress={() => setInstallOpen(true)}
-          />
-        </View>
-      ) : null}
 
       <View style={[styles.group, styles.aboutGroup]}>
         <MenuRow
@@ -558,7 +560,12 @@ const styles = StyleSheet.create({
   chevron: { fontSize: 22, color: colors.muted, lineHeight: 24 },
   divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.line, marginLeft: spacing.md },
   message: { marginTop: spacing.sm, fontSize: 13, color: colors.ok },
-  langRow: { flexDirection: 'row', gap: spacing.sm },
+  gridChoices: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 12,
+  },
   langChip: {
     paddingHorizontal: 14,
     paddingVertical: 8,

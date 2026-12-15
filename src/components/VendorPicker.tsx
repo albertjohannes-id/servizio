@@ -31,7 +31,7 @@ export function VendorPicker({
     const list = needle
       ? vendors.filter((v) => norm(v.name).includes(needle))
       : vendors;
-    return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    return [...list].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
   }, [vendors, needle]);
 
   const exact = vendors.some((v) => norm(v.name) === needle);

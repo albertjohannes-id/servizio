@@ -95,9 +95,11 @@ export function resolveServiceStatus(asset: Asset, now = new Date()): ServiceSta
   return computeScheduleStatus(asset, now);
 }
 
-/** The four Home groups. Same grouping as the tile colors; also used by the Home filter. */
+/** Home groups. The filter chips are the three scheduled ones; unscheduled assets stay in the list until a filter is narrowed. */
 export type HomeBucket = 'overdue' | 'due_soon' | 'on_track' | 'no_schedule';
+export type HomeFilter = Exclude<HomeBucket, 'no_schedule'>;
 export const HOME_BUCKETS: readonly HomeBucket[] = ['overdue', 'due_soon', 'on_track', 'no_schedule'];
+export const HOME_FILTERS: readonly HomeFilter[] = ['overdue', 'due_soon', 'on_track'];
 
 export function homeBucket(asset: Asset, now = new Date()): HomeBucket {
   if (!isScheduleTracked(asset)) return 'no_schedule';

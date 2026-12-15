@@ -32,7 +32,7 @@ export function SuggestField({
   const matches = useMemo(() => {
     const unique = [...new Set(options)];
     const list = needle ? unique.filter((name) => norm(name).includes(needle)) : unique;
-    return list.sort((a, b) => a.localeCompare(b));
+    return list.sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
   }, [options, needle]);
 
   const exact = options.some((name) => norm(name) === needle);

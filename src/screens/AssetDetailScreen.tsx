@@ -15,7 +15,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useAssets } from '../data/AssetContext';
 import { pickImage, pickPdf } from '../data/pickImage';
 import { brandModelLine, formatInt, formatKm, yearLine } from '../domain/format';
-import { TYPE_IMAGES } from '../data/typeImages';
+import { AssetGlyph } from '../components/AssetGlyph';
 import { DEFAULT_INTERVALS } from '../data/seed';
 import { formatDate, formatDateTime, isScheduleTracked, maintenanceSummary, resolveServiceStatus } from '../domain/status';
 import { AssetChange, ChangeField } from '../domain/types';
@@ -177,7 +177,7 @@ export function AssetDetailScreen({ navigation, route }: Props) {
       ) : null}
 
       <View style={styles.hero}>
-        <Image fadeDuration={0} source={TYPE_IMAGES[asset.type]} style={styles.heroImage} resizeMode="contain" />
+        <AssetGlyph type={asset.type} bodyStyle={asset.bodyStyle} paint={asset.paint} size={88} />
         <View style={styles.heroCopy}>
           <Text style={styles.kicker}>{t[asset.type]}</Text>
           <Text style={styles.title}>{asset.name}</Text>

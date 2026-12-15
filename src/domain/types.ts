@@ -34,6 +34,10 @@ export interface Asset {
   usageInterval: number | null;
   usageNextDue: number | null;
   archived: boolean;
+  /** Car or bike body. Empty keeps the original picture. */
+  bodyStyle?: string | null;
+  /** Paint color. Empty keeps the original picture when the body is the default too. */
+  paint?: string | null;
   createdAt: string;
   updatedAt: string;
 }

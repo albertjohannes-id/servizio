@@ -2,7 +2,6 @@ import React, { useMemo } from 'react';
 import {
   Alert,
   FlatList,
-  Image,
   Platform,
   Pressable,
   StyleSheet,
@@ -11,7 +10,7 @@ import {
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useAssets } from '../data/AssetContext';
-import { TYPE_IMAGES } from '../data/typeImages';
+import { AssetGlyph } from '../components/AssetGlyph';
 import { brandModelLine } from '../domain/format';
 import { dictionaries } from '../i18n/strings';
 import { RootStackParamList } from '../navigation/types';
@@ -78,7 +77,7 @@ export function ArchivedAssetsScreen({ navigation }: Props) {
               onPress={() => navigation.navigate('AssetDetail', { assetId: item.id })}
               style={({ pressed }) => [styles.main, pressed && styles.pressed]}
             >
-              <Image source={TYPE_IMAGES[item.type]} style={styles.thumb} resizeMode="contain" />
+              <AssetGlyph type={item.type} bodyStyle={item.bodyStyle} paint={item.paint} size={52} />
               <View style={styles.body}>
                 <Text style={styles.name}>{item.name}</Text>
                 <Text style={styles.meta}>

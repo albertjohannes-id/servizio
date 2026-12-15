@@ -1,6 +1,6 @@
 import React from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { TYPE_IMAGES } from '../data/typeImages';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { AssetGlyph } from './AssetGlyph';
 import { Asset } from '../domain/types';
 import { brandModelLine, formatKm, yearLine } from '../domain/format';
 import { maintenanceTileDisplay } from '../domain/status';
@@ -31,7 +31,7 @@ export function AssetRow({
       accessibilityLabel={asset.name}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
-      <Image source={TYPE_IMAGES[asset.type]} style={styles.thumb} resizeMode="contain" />
+      <AssetGlyph type={asset.type} bodyStyle={asset.bodyStyle} paint={asset.paint} size={56} />
       <View style={styles.body}>
         <Text style={styles.name}>{asset.name}</Text>
         <Text style={styles.meta}>

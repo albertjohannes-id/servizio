@@ -290,3 +290,4 @@ Do **not** put photos in D1 (≈1 MB statement limit). Do **not** use Zoho Mail 
 | 2026-12-14 | v1.2.9: Home and Account use a top bar and a floating Home / Add / Account bar. Language is one EN/ID badge. Tapping the version opens the changelog. No API change |
 | 2026-12-15 | v1.2.10: receipt and service tag accept a photo or a PDF (`application/pdf`, 8MB). Next-service chips are 1, 3, 6, 12, 18, and 24 months. Account drops the language row, What's new row, and the version line under Log out. API media allow-list changed |
 | 2026-12-15 | v1.2.11: Home filters are Overdue, Due soon, and On track, all on by default. Bike brands and vendor Bintang Buana Berjaya added; brand, dealer, and vendor lists are alphabetical. Install app sits in Appearance. No API change |
+| 2026-12-15 | v1.2.12: add/edit can change shape and color for every asset kind (including central and window AC). The original photo stays until a shape or color is chosen. No API change |

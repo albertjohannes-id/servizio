@@ -1,6 +1,6 @@
 import React from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { TYPE_IMAGES } from '../data/typeImages';
+import { AssetGlyph } from './AssetGlyph';
 import { Asset, ConditionStatus, ServiceStatus } from '../domain/types';
 import { isScheduleTracked, maintenanceTileDisplay, resolveServiceStatus } from '../domain/status';
 import { Dictionary, Lang } from '../i18n/strings';
@@ -61,11 +61,7 @@ export function AssetTile({
     >
       <View style={styles.top}>
         <View style={styles.media}>
-          <Image fadeDuration={0}
-            source={TYPE_IMAGES[asset.type]}
-            style={{ width: icon, height: icon }}
-            resizeMode="contain"
-          />
+          <AssetGlyph type={asset.type} bodyStyle={asset.bodyStyle} paint={asset.paint} size={icon} />
           {atShop ? (
             compact ? (
               <Image fadeDuration={0}

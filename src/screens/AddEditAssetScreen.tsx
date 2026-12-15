@@ -10,6 +10,7 @@ import { AssetType, AssetLocation, ConditionStatus } from '../domain/types';
 import { Dictionary, dictionaries } from '../i18n/strings';
 import { DateField } from '../components/DateField';
 import { TypePicker } from '../components/TypePicker';
+import { LookPicker } from '../components/LookPicker';
 import { TextField } from '../components/TextField';
 import { NumberField } from '../components/NumberField';
 import { SuggestField } from '../components/SuggestField';
@@ -63,6 +64,8 @@ export function AddEditAssetScreen({ navigation, route }: Props) {
   const typeDefault = DEFAULT_INTERVALS[initialType];
   const [name, setName] = useState(existing?.name ?? '');
   const [type, setType] = useState<AssetType>(initialType);
+  const [bodyStyle, setBodyStyle] = useState<string | null>(existing?.bodyStyle ?? null);
+  const [paint, setPaint] = useState<string | null>(existing?.paint ?? null);
   const [brand, setBrand] = useState(existing?.brand ?? '');
   const [model, setModel] = useState(existing?.model ?? '');
   const [manufactureYear, setManufactureYear] = useState(
@@ -144,6 +147,10 @@ export function AddEditAssetScreen({ navigation, route }: Props) {
 
   const onTypeChange = (next: AssetType) => {
     setType(next);
+    if (next !== type) {
+      setBodyStyle(null);
+      setPaint(null);
+    }
     if (!existing) {
       const d = DEFAULT_INTERVALS[next];
       setScheduleMode('none');
@@ -175,6 +182,8 @@ export function AddEditAssetScreen({ navigation, route }: Props) {
       usageInterval: flags.usageEnabled ? parseNumber(usageInterval) : null,
       usageNextDue: flags.usageEnabled ? parseNumber(usageNextDue) : null,
       location,
+      bodyStyle,
+      paint,
     });
     if (existing) {
       navigation.popTo('AssetDetail', { assetId: id, savedAt: Date.now() });
@@ -191,6 +200,14 @@ export function AddEditAssetScreen({ navigation, route }: Props) {
 
       <Text style={styles.label}>{t.kind}</Text>
       <TypePicker value={type} onChange={onTypeChange} t={t} />
+      <LookPicker
+        type={type}
+        bodyStyle={bodyStyle}
+        paint={paint}
+        onBody={setBodyStyle}
+        onPaint={setPaint}
+        t={t}
+      />
 
       <TextField
         label={t.name}

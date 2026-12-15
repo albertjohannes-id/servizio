@@ -47,6 +47,8 @@ export function normalizeAsset(
     purchaseYear: a.purchaseYear ?? null,
     purchaseAt: a.purchaseAt ?? '',
     scheduleByDate: a.scheduleByDate !== false,
+    bodyStyle: a.bodyStyle ?? null,
+    paint: a.paint ?? null,
     location,
   };
 }

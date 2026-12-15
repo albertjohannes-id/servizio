@@ -13,6 +13,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.2.12',
+    date: '2026-12-15',
+    en: [
+      'On add and edit, you can change an asset’s shape and color. The original photo stays until you pick one.',
+      'A car, motorcycle, bike, air conditioner, water heater, or other item each has its own shapes, including a central or window air conditioner.',
+    ],
+    id: [
+      'Saat menambah atau mengubah aset, kamu bisa mengganti bentuk dan warnanya. Foto asli tetap tampil sampai kamu memilih.',
+      'Mobil, motor, sepeda, AC, pemanas air, atau barang lain punya bentuknya sendiri, termasuk AC sentral atau AC jendela.',
+    ],
+  },
+  {
     version: '1.2.11',
     date: '2026-12-15',
     en: [

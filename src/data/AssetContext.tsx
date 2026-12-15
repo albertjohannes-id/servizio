@@ -375,6 +375,8 @@ export function AssetProvider({ children }: { children: React.ReactNode }) {
             usageCurrent: input.usageCurrent,
             usageInterval: input.usageInterval,
             usageNextDue: input.usageNextDue,
+            bodyStyle: input.bodyStyle ?? null,
+            paint: input.paint ?? null,
             archived: false,
             createdAt: now,
             updatedAt: now,

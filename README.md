@@ -82,7 +82,7 @@ See [docs/hosting.md](docs/hosting.md). Notifications are native-only; web uses 
 
 ## Versions and releases
 
-Semver, tagged in git as `vX.Y.Z` (`v1.0.0` first release, `v1.1.0` cloud sync and photos, `v1.2.0` auto-restore and What's new, `v1.2.7` installable web app, `v1.2.9` top bar and floating tabs, `v1.2.10` PDF receipts and service tags, `v1.2.11` three home filters and alphabetical brands, `v1.2.12` shape and color for every asset picture). To ship a version: add a top entry to `src/data/changelog.ts` (plain EN + ID bullets), bump `package.json` and `app.json`, run `npm run release:check`, commit, then `git tag -a vX.Y.Z -m "Servizio vX.Y.Z"` and `git push origin main --follow-tags`. Details in [AGENTS.md](AGENTS.md).
+Semver, tagged in git as `vX.Y.Z` (`v1.0.0` first release, `v1.1.0` cloud sync and photos, `v1.2.0` auto-restore and What's new, `v1.2.7` installable web app, `v1.2.9` top bar and floating tabs, `v1.2.10` PDF receipts and service tags, `v1.2.11` three home filters and alphabetical brands, `v1.2.12` shape and color for every asset picture, `v1.2.13` photo-style shape variants). To ship a version: add a top entry to `src/data/changelog.ts` (plain EN + ID bullets), bump `package.json` and `app.json`, run `npm run release:check`, commit, then `git tag -a vX.Y.Z -m "Servizio vX.Y.Z"` and `git push origin main --follow-tags`. Details in [AGENTS.md](AGENTS.md).
 
 ## License
 

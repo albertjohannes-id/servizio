@@ -39,18 +39,6 @@ export function defaultPaint(type: AssetType): string {
   return '#E4D2B8';
 }
 
-/** The original photo stays until the shape or the color actually changes. */
-export function usesCustomArt(
-  type: AssetType,
-  bodyStyle?: string | null,
-  paint?: string | null
-): boolean {
-  const fallback = defaultBody(type);
-  if (!fallback) return false;
-  const body = bodyStyle || fallback;
-  return body !== fallback || !!paint;
-}
-
 const BODY_KEYS: Record<string, keyof Dictionary> = {
   sedan: 'carSedan',
   suv: 'carSuv',

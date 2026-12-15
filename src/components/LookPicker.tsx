@@ -1,6 +1,5 @@
 import React from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { TYPE_IMAGES } from '../data/typeImages';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { PAINTS, bodiesFor, bodyLabel } from '../data/vehicleLooks';
 import { AssetType } from '../domain/types';
 import { Dictionary } from '../i18n/strings';
@@ -60,7 +59,7 @@ export function LookPicker({
           accessibilityState={{ selected: !paint }}
           style={[styles.ring, !paint && styles.ringOn]}
         >
-          <Image source={TYPE_IMAGES[type]} style={styles.original} resizeMode="contain" />
+          <AssetGlyph type={type} bodyStyle={bodyStyle} size={22} />
         </Pressable>
         {PAINTS.map((swatch) => {
           const on = paint === swatch.hex;
@@ -124,5 +123,4 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(28,26,23,0.18)',
   },
-  original: { width: 22, height: 22 },
 });

@@ -15,7 +15,7 @@ Servizio is a **personal Asset Command Center** (not a shop marketplace, not a s
 - **Schedule tracking per asset** (`ScheduleModePicker` on add/edit):
   - **By date** / **By km** / **Date and km** / **Not yet** (no reminders; neutral tile on home).
   - New assets default to **Not yet**.
-  - **Pictures** (`bodyStyle`, `paint` on every asset): on add/edit, shape chips and a color row. Car: sedan, SUV, MPV, hatchback, pickup. Motorcycle: scooter, cub, sport. Bike: city, folding, road, gravel, MTB. AC: central, window. Water heater: tank, instant. Other: appliance, fan, washer. Empty shape and color keep the original photo. Any other choice draws `VehicleArt` and shows on the tile, the detail hero, and archived rows.
+  - **Pictures** (`bodyStyle`, `paint` on every asset): on add/edit, shape chips and a color row. Car: sedan, SUV, MPV, hatchback, pickup. Motorcycle: scooter, cub, sport. Bike: city, folding, road, gravel, MTB. AC: central, window. Water heater: tank, instant. Other: appliance, fan, washer. The default shape with no paint shows the original studio photo. Any other shape uses a matching studio photo in `assets/types/variants`. A paint color tints that photo. It shows on the tile, the detail hero, and archived rows.
   - Untracked assets: detail shows "No reminders" (no separate Add schedule button); set reminders via the header **Edit** pencil, or let the first **routine log service** set them up inline ("Set up reminders from this visit").
 - **Log service** — single manual form (no OCR):
   - Service date (required), **routine vs one-off** (`serviceKind`: `routine` | `one_time`).

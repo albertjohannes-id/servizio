@@ -13,6 +13,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.2.13',
+    date: '2026-12-15',
+    en: [
+      'Each shape now looks like the original product photo, for a car, motorcycle, bike, air conditioner, water heater, or other item.',
+      'A color tints that photo. Leave the first color swatch selected to keep the photo as it is.',
+    ],
+    id: [
+      'Setiap bentuk kini tampil seperti foto produk aslinya, untuk mobil, motor, sepeda, AC, pemanas air, atau barang lain.',
+      'Warna mewarnai foto itu. Biarkan pilihan warna pertama agar foto tetap seperti aslinya.',
+    ],
+  },
+  {
     version: '1.2.12',
     date: '2026-12-15',
     en: [

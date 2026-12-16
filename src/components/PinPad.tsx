@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     maxWidth: 280,
   },
-  dotsRow: { flexDirection: 'row', gap: 14, marginTop: spacing.xl, marginBottom: spacing.lg },
+  dotsRow: { flexDirection: 'row', gap: 12, marginTop: spacing.lg, marginBottom: spacing.md },
   dot: {
     width: 14,
     height: 14,
@@ -129,13 +129,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    rowGap: 14,
+    rowGap: 8,
   },
-  keySpacer: { width: '30%', aspectRatio: 1.2 },
+  keySpacer: { width: '30%', height: 52 },
   key: {
     width: '30%',
-    aspectRatio: 1.2,
-    borderRadius: 14,
+    height: 52,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.surface,
@@ -143,5 +143,5 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   keyPressed: { opacity: 0.7 },
-  keyLabel: { fontSize: 24, color: colors.text, fontWeight: '500' },
+  keyLabel: { fontSize: 22, color: colors.text, fontWeight: '500' },
 });

@@ -16,6 +16,7 @@ import { NumberField } from '../components/NumberField';
 import { SuggestField } from '../components/SuggestField';
 import { YearPicker } from '../components/YearPicker';
 import { SelectField } from '../components/SelectField';
+import { RequiredHint } from '../components/FieldLabel';
 import { LocationPicker } from '../components/LocationPicker';
 import {
   ScheduleMode,
@@ -196,7 +197,7 @@ export function AddEditAssetScreen({ navigation, route }: Props) {
     <View style={styles.container}>
     <ScrollView ref={scrollRef} onContentSizeChange={scrollToReminders} keyboardShouldPersistTaps="handled" style={styles.container} contentContainerStyle={styles.content}>
       <Text style={[styles.sectionTitle, { marginTop: 4 }]}>{t.assetDetails}</Text>
-      <Text style={styles.requiredHint}>{t.requiredHint}</Text>
+      <RequiredHint text={t.requiredHint} style={styles.requiredHint} />
 
       <Text style={styles.label}>{t.kind}</Text>
       <TypePicker value={type} onChange={onTypeChange} t={t} />

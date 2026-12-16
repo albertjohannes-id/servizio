@@ -19,6 +19,19 @@ export function FieldLabel({
   );
 }
 
+/** The sentence “fields marked * are required”, with the mark in the same red as the field. */
+export function RequiredHint({ text, style }: { text: string; style?: object }) {
+  const mark = text.indexOf('*');
+  if (mark < 0) return <Text style={style}>{text}</Text>;
+  return (
+    <Text style={style}>
+      {text.slice(0, mark)}
+      <Text style={styles.star}>*</Text>
+      {text.slice(mark + 1)}
+    </Text>
+  );
+}
+
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',

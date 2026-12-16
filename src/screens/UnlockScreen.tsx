@@ -4,6 +4,7 @@ import {
   Modal,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -94,7 +95,11 @@ export function UnlockScreen() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      <View style={styles.inner}>
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.inner}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.header}>
           <AppLogo size={64} />
           <Text style={styles.mark}>{t.appName}</Text>
@@ -123,10 +128,15 @@ export function UnlockScreen() {
           )}
           <Copyright />
         </View>
-      </View>
+      </ScrollView>
 
       <Modal visible={eraseOpen} transparent animationType="fade" onRequestClose={() => setEraseOpen(false)}>
         <View style={styles.modalBackdrop}>
+          <ScrollView
+            style={styles.modalScroll}
+            contentContainerStyle={styles.modalScrollContent}
+            keyboardShouldPersistTaps="handled"
+          >
           <View style={styles.modalCard}>
             {eraseStep === 'confirm' ? (
               <>
@@ -156,6 +166,7 @@ export function UnlockScreen() {
               </>
             )}
           </View>
+          </ScrollView>
         </View>
       </Modal>
     </SafeAreaView>
@@ -164,12 +175,14 @@ export function UnlockScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
+  scroll: { flex: 1 },
   inner: {
-    flex: 1,
+    flexGrow: 1,
     paddingHorizontal: spacing.lg,
-    paddingTop: spacing.xl,
+    paddingTop: spacing.lg,
     paddingBottom: spacing.lg,
     justifyContent: 'space-between',
+    gap: spacing.md,
   },
   header: { alignItems: 'center' },
   mark: { marginTop: spacing.md, fontSize: 24, fontWeight: '500', color: colors.text },
@@ -182,6 +195,10 @@ const styles = StyleSheet.create({
   modalBackdrop: {
     flex: 1,
     backgroundColor: 'rgba(28, 26, 23, 0.45)',
+  },
+  modalScroll: { flex: 1 },
+  modalScrollContent: {
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     padding: spacing.lg,

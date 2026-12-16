@@ -6,6 +6,7 @@ import { supportsKm } from '../domain/status';
 import { formatInt, formatKm, parseNumber } from '../domain/format';
 import { dictionaries } from '../i18n/strings';
 import { NumberField } from '../components/NumberField';
+import { RequiredHint } from '../components/FieldLabel';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { RootStackParamList } from '../navigation/types';
 import { colors, spacing } from '../theme';
@@ -67,7 +68,7 @@ export function LogKmScreen({ navigation, route }: Props) {
       <Text style={styles.title}>{t.logKmNow}</Text>
       <Text style={styles.lead}>{asset.name}</Text>
       <Text style={styles.hint}>{asset.usageEnabled ? t.logKmLead : t.logKmLeadAny}</Text>
-      <Text style={styles.requiredHint}>{t.requiredHint}</Text>
+      <RequiredHint text={t.requiredHint} style={styles.requiredHint} />
 
       {previous != null ? (
         <View style={styles.previousBlock}>

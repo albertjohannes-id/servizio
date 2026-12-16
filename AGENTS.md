@@ -9,7 +9,7 @@ Servizio is a **personal Asset Command Center** (not a shop marketplace, not a s
 - Users: multi-asset personal owners (renters included). Not B2B fleets.
 - Three independent axes (do not merge them):
   - **Condition** — Working / Needs Attention / Not Working (how it feels, manual).
-  - **Schedule** — On Schedule / Due Soon / Overdue (from next-service date and/or km).
+  - **Schedule** — On track / Due soon / Overdue (from next-service date and/or km). The home filter and the asset page use these same words. The stored status value is still `on_schedule`.
   - **Location** — Home / Service Center (where it is). Logging a service sets location back to Home.
 - Due Soon: 14 days or ~10% of km interval left.
 - **Schedule tracking per asset** (`ScheduleModePicker` on add/edit):
@@ -21,7 +21,7 @@ Servizio is a **personal Asset Command Center** (not a shop marketplace, not a s
   - Service date (required), **routine vs one-off** (`serviceKind`: `routine` | `one_time`).
   - Routine: updates next due date and/or next km depending on asset setup; one-off does not change schedule. A bike logs a one-off only, with no km fields.
   - Next service date: date picker + quick chips **+1, +3, +6, +12, +18, +24** months from the service date (`+1bln`… in ID), two rows of three.
-  - Optional notes, cost, and a **receipt** as a photo or a PDF (photos open full screen; PDFs open in a new tab), plus a vendor. A **service tag** is only for a car or a motorcycle.
+  - Optional notes, cost (no sample amount in the field), and a **receipt** as a photo or a PDF (photos open full screen; PDFs open in a new tab), plus a vendor. A **service tag** is only for a car or a motorcycle.
 - **Log km** — separate screen from Log service; updates `usageCurrent` only (change history). Available for **km-capable kinds** (car / motorcycle) even if schedule is still **Not yet** (does not force `usageEnabled`). Bikes have no km tracking; an old km schedule on a bike is ignored.
 - OTP email via **Resend** (`noreply@inovateks.id` in prod). Client shows **Resend code** with ~45s cooldown; codes expire in **10 minutes** (server-enforced). The same email shell is used for the morning **service overdue** note. Every send, failure, and opted-out reminder is a row in D1 `email_logs` (the verification subject stored there does not include the code). OTP is limited to 8 requests per email and 20 per IP each hour, and 30 verify attempts per IP each hour.
 - **Service overdue email:** cron `0 0 * * *` (07:00 Asia/Jakarta) on `servizio-api`. One email per verified account per Jakarta day, only when something is overdue, capped at 80 sends. Account has **Email when a service is overdue**, on unless `notifyOverdueEmail` is false. Sign-in codes have no toggle. The note is only as fresh as the last sync.
@@ -34,7 +34,7 @@ Servizio is a **personal Asset Command Center** (not a shop marketplace, not a s
 - Existing verified email: after OTP + new local PIN, cloud data **loads automatically** (no "use cloud or start empty" choice). The Use cloud / Keep mine choice only appears on a real sync conflict in Account.
 - **What's new**: `src/data/changelog.ts` lists every version in plain EN + ID bullets; shown in a modal (`WhatsNewModal`) once per version on Home, and anytime by tapping the version in the top bar. New installs are marked as seen at setup. Account does not repeat language, What's new, or the version line.
 - Copy: EN/ID. Public footer mark is **Inovateks** only (no legal entity names).
-- Required fields on submit forms: `FieldLabel` + `required` prop on field components; hint `requiredHint`.
+- Required fields on submit forms: `FieldLabel` + `required` prop on field components. The hint `requiredHint` is rendered by `RequiredHint`, so the asterisk in that sentence is the same red as the mark on the field.
 - Seed vendors (merged into existing local data by name/id): Shop And Drive, Bengkel Bos, Mister Oli, B-Quik, Rotary Auto, Jaya Teknik AC, Shell, TODA, Montir Panggilan Mas Hasan.
 
 ## Stack (locked)
@@ -83,7 +83,7 @@ Servizio is a **personal Asset Command Center** (not a shop marketplace, not a s
 - Add/Edit Asset: condition and reminders use dropdowns. Location picker: Home / Service Center with small house and workshop icons.
 - Edit Asset can open scrolled to the reminders section via `focusSection: 'reminders'`; no screen uses it right now (the detail-page Add schedule button was removed in 1.2.2).
 - Service records on the asset detail page are sorted by service date, newest first (`logsFor` in `AssetContext`; ties: most recently saved first).
-- PIN pad accepts hardware number keys on web.
+- PIN pad uses short keys. Unlock and setup scroll, so a short phone can reach the keypad and the footer. Hardware number keys still work on web.
 - **Navigation after save:** React Navigation 7 `navigate()` to a screen already in the stack pushes a duplicate (back then reopens the form). To return, use `navigation.popTo('Screen', params)`. Saving a service record, km, or asset edit pops back to the existing Asset detail with `savedAt: Date.now()` (shows the "Saved" toast); archive / restore / delete pop to Home / Archived. A new asset uses `replace('AssetDetail')`.
 - Avoid `CI=1` for a long-running `expo start` while editing: it disables file watching and serves stale bundles.
 - History: service and change cards; tap for a detail modal. Changes store **field + old + new + time**. Photos in modals use `TappablePhoto`. On a service log sheet you can **attach / change / remove** receipt and service-tag photos (marks sync dirty → R2 on next push).

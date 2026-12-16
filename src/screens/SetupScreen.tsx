@@ -4,6 +4,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -227,8 +228,13 @@ export function SetupScreen() {
   return (
     <SafeAreaView style={styles.screen}>
       <KeyboardAvoidingView
-        style={styles.inner}
+        style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+      <ScrollView
+        style={styles.flex}
+        contentContainerStyle={styles.inner}
+        keyboardShouldPersistTaps="handled"
       >
         <View>
           <View style={styles.top}>
@@ -369,6 +375,7 @@ export function SetupScreen() {
             <Copyright />
           </View>
         )}
+      </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -376,12 +383,14 @@ export function SetupScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
+  flex: { flex: 1 },
   inner: {
-    flex: 1,
+    flexGrow: 1,
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.lg,
     justifyContent: 'space-between',
     paddingBottom: spacing.xl,
+    gap: spacing.md,
   },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   mark: { marginTop: spacing.md, fontSize: 28, fontWeight: '500', color: colors.text, letterSpacing: -0.4 },

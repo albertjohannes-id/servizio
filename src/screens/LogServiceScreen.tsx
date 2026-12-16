@@ -7,7 +7,7 @@ import { DEFAULT_INTERVALS } from '../data/seed';
 import { addDaysIso, isScheduleTracked, supportsKm, supportsServiceTag, todayIso } from '../domain/status';
 import { AssetType, ServiceLogKind } from '../domain/types';
 import { dictionaries } from '../i18n/strings';
-import { formatInt, parseNumber } from '../domain/format';
+import { parseNumber } from '../domain/format';
 import { DateField } from '../components/DateField';
 import { MonthQuickPick } from '../components/MonthQuickPick';
 import { PrimaryButton } from '../components/PrimaryButton';
@@ -21,6 +21,7 @@ import {
 import { MediaField } from '../components/MediaField';
 import { TextField } from '../components/TextField';
 import { NumberField } from '../components/NumberField';
+import { RequiredHint } from '../components/FieldLabel';
 import { VendorPicker } from '../components/VendorPicker';
 import { RootStackParamList } from '../navigation/types';
 import { colors, spacing } from '../theme';
@@ -177,7 +178,7 @@ export function LogServiceScreen({ navigation, route }: Props) {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.title}>{t.logServiceNow}</Text>
       <Text style={styles.lead}>{asset.name}</Text>
-      <Text style={styles.requiredHint}>{t.requiredHint}</Text>
+      <RequiredHint text={t.requiredHint} style={styles.requiredHint} />
 
       <DateField label={t.serviceDate} value={servicedAt} onChange={setServicedAt} required />
 
@@ -243,7 +244,7 @@ export function LogServiceScreen({ navigation, route }: Props) {
         lang={state.language}
         value={cost}
         onChangeDigits={setCost}
-        placeholder={formatInt(350000, state.language)}
+        placeholder=""
       />
 
       <MediaField

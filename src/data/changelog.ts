@@ -13,6 +13,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.2.16',
+    date: '2026-12-16',
+    en: [
+      'The PIN screen takes less space and scrolls on a short phone.',
+      'The required asterisk is red, and the cost field starts empty.',
+      'An asset that is on track says On track, the same words as the home filter.',
+    ],
+    id: [
+      'Layar PIN lebih ringkas dan bisa digulir di ponsel yang pendek.',
+      'Tanda bintang wajib diisi berwarna merah, dan kolom biaya dimulai kosong.',
+      'Aset yang aman tertulis Aman, sama seperti filter di beranda.',
+    ],
+  },
+  {
     version: '1.2.15',
     date: '2026-12-15',
     en: [
